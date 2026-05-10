@@ -34,7 +34,7 @@ export default function GoldankaufPage() {
 
       <section className="subpage-hero section">
         <div className="bar-stage-wrap">
-          <PreciousBar mode={mode} onToggle={() => setMode(isSilver ? "gold" : "silver")} />
+          <PreciousBar mode={mode} onToggle={() => setMode((prev) => (prev === "silver" ? "gold" : "silver"))} />
           <div className="bar-stage-hint">
             <small>KLICKEN, UM ZU WECHSELN</small>
             <strong>{isSilver ? "AG · 999.0" : "AU · 999.9"}</strong>
