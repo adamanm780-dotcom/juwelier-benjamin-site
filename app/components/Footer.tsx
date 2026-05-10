@@ -13,7 +13,22 @@ export default function Footer() {
           Familiengeführtes Juwelierhaus mit Tradition seit 1965. Gold, Silber,
           Juwelen, Trauringe und Uhren — höchste Qualität, persönliche Beratung.
         </p>
-        <div className="socials">◎ ○ f ◇ ▶</div>
+        <div className="socials">
+          <a
+            href="https://www.instagram.com/juwelier.benjamin"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Juwelier Benjamin auf Instagram"
+            className="social-link"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+            </svg>
+            <span>Instagram</span>
+          </a>
+        </div>
       </div>
 
       <div className="footer-col">

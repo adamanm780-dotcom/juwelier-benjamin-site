@@ -1574,7 +1574,27 @@ i { color: var(--gold-soft); font-style: italic; font-weight: 400; }
   font-size: 13px;
   margin: 6px 0;
 }
-.socials { margin-top: 16px; color: var(--gold-soft); letter-spacing: .5em; }
+.socials { margin-top: 16px; color: var(--gold-soft); }
+.socials .social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--gold-soft);
+  font-size: 12px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 8px 14px;
+  border: 1px solid rgba(196, 162, 91, .35);
+  border-radius: 999px;
+  transition: color .25s ease, border-color .25s ease, background .25s ease;
+}
+.socials .social-link:hover {
+  color: var(--gold);
+  border-color: var(--gold);
+  background: rgba(196, 162, 91, .06);
+}
+.socials .social-link svg { display: block; }
 .contact { color: var(--muted); line-height: 1.7; }
 .legal {
   position: absolute;
