@@ -42,6 +42,11 @@ export default function GoldankaufPage() {
         </div>
 
         <div className="copy" data-reveal>
+          <img
+            className="metal-emblem"
+            src={isSilver ? "/assets/silbi.png" : "/assets/goldi.png"}
+            alt={isSilver ? "Juwelier Benjamin Silber Emblem" : "Juwelier Benjamin Gold Emblem"}
+          />
           <p className="eyebrow">{subEyebrow}</p>
           <h1>
             {headlineMetal}

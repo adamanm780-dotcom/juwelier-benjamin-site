@@ -878,6 +878,15 @@ i { color: var(--gold-soft); font-style: italic; font-weight: 400; }
 }
 .silver-mode .star { text-shadow: 0 0 16px rgba(230,236,243,.55); }
 
+.metal-emblem {
+  display: block;
+  height: clamp(72px, 9vw, 120px);
+  width: auto;
+  margin: 0 0 22px;
+  filter: drop-shadow(0 14px 28px rgba(0,0,0,.55));
+  transition: opacity .35s ease;
+}
+
 @media (max-width: 980px) {
   .subpage-hero:has(.bar-stage-wrap) {
     grid-template-columns: 1fr;
