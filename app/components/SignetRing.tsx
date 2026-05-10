@@ -264,8 +264,8 @@ export default function SignetRing() {
     scene.background = null;
     renderer.setClearColor(0x000000, 0);
 
-    const camera = new THREE.PerspectiveCamera(28, initW / initH, 0.1, 500);
-    camera.position.set(0, 7, 54);
+    const camera = new THREE.PerspectiveCamera(32, initW / initH, 0.1, 500);
+    camera.position.set(0, 7, 38);
     camera.lookAt(0, 8, 0);
 
     const pmrem = new THREE.PMREMGenerator(renderer);
