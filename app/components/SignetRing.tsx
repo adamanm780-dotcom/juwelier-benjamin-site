@@ -338,11 +338,21 @@ export default function SignetRing() {
     };
     window.addEventListener("resize", onResize);
 
+    const findTrack = (el: HTMLElement): HTMLElement => {
+      let p: HTMLElement | null = el;
+      while (p) {
+        if (p.dataset && p.dataset.signetTrack !== undefined) return p;
+        p = p.parentElement;
+      }
+      return el;
+    };
+    const track = findTrack(container);
+
     let scrollProgress = 0;
     const onScroll = () => {
-      const rect = container.getBoundingClientRect();
-      const h = Math.max(1, container.offsetHeight * 0.85);
-      const t = -rect.top / h;
+      const rect = track.getBoundingClientRect();
+      const range = Math.max(1, track.offsetHeight - window.innerHeight);
+      const t = -rect.top / range;
       scrollProgress = Math.max(0, Math.min(1, t));
     };
     window.addEventListener("scroll", onScroll, { passive: true });

@@ -885,17 +885,37 @@ i { color: var(--gold-soft); font-style: italic; font-weight: 400; }
   .bar-stage-wrap { height: clamp(340px, 50vh, 460px); order: -1; }
 }
 
-.signet-hero {
+.shell.subpage:has(.signet-track) { overflow: visible; overflow-x: clip; }
+.signet-track {
+  position: relative;
+  height: 260vh;
+  width: 100%;
+}
+.signet-pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+.signet-grid {
+  display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(360px, 1fr);
   gap: clamp(40px, 5vw, 90px);
   align-items: center;
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: clamp(80px, 10vh, 140px) clamp(20px, 4vw, 60px) clamp(40px, 6vh, 80px);
 }
-.signet-hero .copy { order: 0; }
+.signet-grid .copy { max-width: 640px; }
+.signet-grid h1 { font-size: clamp(48px, 6vw, 92px); }
 .signet-stage {
   position: relative;
   width: 100%;
-  height: clamp(440px, 64vh, 680px);
-  order: 1;
+  height: clamp(440px, 70vh, 720px);
 }
 .signet-ring-3d {
   position: absolute;
@@ -909,9 +929,39 @@ i { color: var(--gold-soft); font-style: italic; font-weight: 400; }
   width: 100% !important;
   height: 100% !important;
 }
+.signet-scroll-hint {
+  position: absolute;
+  bottom: clamp(24px, 4vh, 56px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  pointer-events: none;
+  color: var(--gold-soft);
+  font-size: 10px;
+  letter-spacing: .28em;
+}
+.signet-scroll-hint i {
+  display: block;
+  width: 1px;
+  height: 36px;
+  background: linear-gradient(180deg, transparent, var(--gold) 50%, transparent);
+  animation: signet-hint 1.8s ease-in-out infinite;
+}
+@keyframes signet-hint {
+  0%,100% { opacity: .25; transform: translateY(-6px); }
+  50% { opacity: 1; transform: translateY(6px); }
+}
 @media (max-width: 980px) {
-  .signet-hero { grid-template-columns: 1fr; }
-  .signet-stage { height: clamp(320px, 48vh, 440px); order: -1; }
+  .signet-track { height: 220vh; }
+  .signet-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding-top: clamp(110px, 14vh, 160px);
+  }
+  .signet-stage { height: clamp(300px, 46vh, 420px); order: -1; }
+  .signet-grid .copy { order: 0; }
 }
 
 .content-section {

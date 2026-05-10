@@ -24,19 +24,27 @@ export default function ReparaturenPage() {
       <Reveal />
       <Header />
 
-      <section className="subpage-hero section signet-hero">
-        <div className="signet-stage">
-          <SignetRing />
-        </div>
-        <div className="copy" data-reveal>
-          <p className="eyebrow">REPARATUREN</p>
-          <h1>Eigene Werkstatt.<br /><i>Echtes Handwerk.</i></h1>
-          <span className="rule" />
-          <p className="body-text">
-            Professionelle Schmuck- und Uhrenreparaturen in eigener Werkstatt —
-            mit Sorgfalt und Qualitätsanspruch. In-House, keine Weitergabe,
-            direkt beim Goldschmied.
-          </p>
+      <section className="signet-track" data-signet-track>
+        <div className="signet-pin">
+          <div className="signet-grid">
+            <div className="copy" data-reveal>
+              <p className="eyebrow">REPARATUREN</p>
+              <h1>Eigene Werkstatt.<br /><i>Echtes Handwerk.</i></h1>
+              <span className="rule" />
+              <p className="body-text">
+                Professionelle Schmuck- und Uhrenreparaturen in eigener
+                Werkstatt — mit Sorgfalt und Qualitätsanspruch. In-House,
+                keine Weitergabe, direkt beim Goldschmied.
+              </p>
+            </div>
+            <div className="signet-stage">
+              <SignetRing />
+            </div>
+          </div>
+          <div className="signet-scroll-hint" aria-hidden="true">
+            <span>SCROLLEN</span>
+            <i />
+          </div>
         </div>
       </section>
 
