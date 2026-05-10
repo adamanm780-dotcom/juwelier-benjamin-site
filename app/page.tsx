@@ -176,7 +176,7 @@ export default function Home() {
       <section className="bespoke section tight">
         <div className="ring-anchor ring-anchor-4" data-ring-anchor="4" aria-hidden="true" />
         <div className="bespoke-image">
-          <img src="/assets/ref-sketch.png" alt="Schmuckskizze" />
+          <img src="/assets/store-interior.png" alt="Juwelier Benjamin – Verkaufsraum in der Wiesbadener Altstadt" />
         </div>
         <div className="bespoke-copy" data-reveal>
           <div className="seal">B</div>
