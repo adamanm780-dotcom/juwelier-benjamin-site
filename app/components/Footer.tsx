@@ -1,0 +1,57 @@
+export default function Footer() {
+  return (
+    <footer className="footer">
+      <div className="footer-brand">
+        <div className="footer-logo">
+          <span className="star">✦</span>
+          <div>
+            <strong>JUWELIER BENJAMIN</strong>
+            <em>SEIT 1965</em>
+          </div>
+        </div>
+        <p className="body-text">
+          Familiengeführtes Juwelierhaus mit Tradition seit 1965. Gold, Silber,
+          Juwelen, Trauringe und Uhren — höchste Qualität, persönliche Beratung.
+        </p>
+        <div className="socials">◎ ○ f ◇ ▶</div>
+      </div>
+
+      <div className="footer-col">
+        <h4>LEISTUNGEN</h4>
+        <a href="/goldankauf">Goldankauf</a>
+        <a href="/shop">Schmuck & Juwelen</a>
+        <a href="/shop">Trauringe</a>
+        <a href="/shop">Uhren & Luxusuhren</a>
+        <a href="/reparaturen">Reparaturen</a>
+      </div>
+
+      <div className="footer-col">
+        <h4>STANDORTE</h4>
+        <a href="/standorte">Wiesbaden – Langgasse</a>
+      </div>
+
+      <div className="footer-col">
+        <h4>UNTERNEHMEN</h4>
+        <a href="/geschichte">Geschichte</a>
+        <a href="/kontakt">Kontakt</a>
+        <a href="/impressum">Impressum</a>
+        <a href="/datenschutz">Datenschutz</a>
+      </div>
+
+      <div className="footer-col">
+        <h4>BESUCHEN SIE UNS</h4>
+        <p className="contact">
+          Langgasse 26<br />
+          65183 Wiesbaden<br />
+          Eigene Werkstatt<br />
+          Persönliche Beratung
+        </p>
+        <a href="/kontakt"><button>TERMIN VEREINBAREN</button></a>
+      </div>
+
+      <small className="legal">
+        © 2026 Juwelier Benjamin. Alle Rechte vorbehalten. &nbsp;&nbsp;|&nbsp;&nbsp; Impressum &nbsp;&nbsp;|&nbsp;&nbsp; Datenschutz
+      </small>
+    </footer>
+  );
+}

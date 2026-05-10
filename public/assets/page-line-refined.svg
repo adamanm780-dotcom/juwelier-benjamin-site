@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 1820" fill="none">
+  <defs>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="3.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7B5728"/>
+      <stop offset="50%" stop-color="#C99B55"/>
+      <stop offset="100%" stop-color="#F1D08A"/>
+    </linearGradient>
+  </defs>
+  <path d="M385 78
+           C468 95 488 155 470 220
+           C451 288 388 334 322 388
+           C250 447 241 519 302 601
+           C356 675 355 760 283 847
+           C208 939 171 1026 214 1118
+           C259 1214 318 1287 320 1370
+           C322 1453 278 1535 244 1653"
+        stroke="url(#gold)" stroke-width="2.8" stroke-linecap="round" filter="url(#glow)"/>
+  <circle cx="383" cy="80" r="4" fill="#F1D08A" filter="url(#glow)"/>
+  <circle cx="300" cy="600" r="4" fill="#F1D08A" filter="url(#glow)"/>
+  <circle cx="215" cy="1118" r="4" fill="#F1D08A" filter="url(#glow)"/>
+</svg>
