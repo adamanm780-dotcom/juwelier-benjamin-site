@@ -1,10 +1,11 @@
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import Reveal from "../Reveal";
+import Timeline from "../components/Timeline";
 
 export const metadata = {
   title: "Geschichte – Juwelier Benjamin",
-  description: "Familiengeschichte aus Leidenschaft. Von den Anfängen bis zu den Filialen in Wiesbaden und Mainz."
+  description: "Familiengeschichte aus Leidenschaft. Von den Anfängen bis zu unserer Werkstatt in der Wiesbadener Altstadt."
 };
 
 export default function GeschichtePage() {
@@ -13,15 +14,22 @@ export default function GeschichtePage() {
       <Reveal />
       <Header />
 
-      <section className="subpage-hero section">
+      <section className="subpage-hero section geschichte-hero">
+        <div className="emblem-wrap" data-reveal>
+          <img
+            src="/assets/jb-emblem.png"
+            alt="Juwelier Benjamin Wappen"
+            className="jb-emblem"
+          />
+        </div>
         <div className="copy" data-reveal>
           <p className="eyebrow">GESCHICHTE & TRADITION</p>
           <h1>Eine Familiengeschichte<br /><i>aus Leidenschaft.</i></h1>
           <span className="rule" />
           <p className="body-text">
-            Von den Anfängen im Ausland bis zu unseren Wurzeln in Wiesbaden und Mainz —
-            seit 1965 widmet sich die Familie Benjamin der Goldschmiedekunst und dem
-            Handel mit hochwertigem Schmuck.
+            Von den Anfängen 1965 bis heute — die Familie Benjamin widmet sich
+            seit drei Generationen der Goldschmiedekunst und dem Handel mit
+            hochwertigem Schmuck in der Wiesbadener Altstadt.
           </p>
         </div>
       </section>
@@ -43,6 +51,16 @@ export default function GeschichtePage() {
           <div className="stat"><strong>100%</strong><span>Familiengeführt</span></div>
           <div className="stat"><strong>1</strong><span>Standort Wiesbaden</span></div>
         </div>
+
+        <div className="content-block timeline-intro" data-reveal>
+          <p className="eyebrow">UNSER WEG</p>
+          <h2>Sechs Jahrzehnte.<br /><i>Eine Linie.</i></h2>
+          <p className="body-text">
+            Stationen aus über sechzig Jahren Goldschmiedetradition.
+          </p>
+        </div>
+
+        <Timeline />
 
         <div className="content-block" data-reveal>
           <h2>Werte, die <i>bestehen.</i></h2>
