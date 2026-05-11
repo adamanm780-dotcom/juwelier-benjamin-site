@@ -1232,20 +1232,26 @@ i { color: var(--gold-soft); font-style: italic; font-weight: 400; }
 }
 .signet-grid {
   display: grid;
-  grid-template-columns: minmax(0, 0.85fr) minmax(420px, 1.25fr);
-  gap: clamp(40px, 5vw, 90px);
+  grid-template-columns: minmax(0, 0.95fr) minmax(380px, 1.05fr);
+  gap: clamp(40px, 5vw, 100px);
   align-items: center;
   width: 100%;
-  max-width: 1480px;
+  max-width: 1380px;
   margin: 0 auto;
-  padding: clamp(80px, 10vh, 140px) clamp(20px, 3vw, 48px) clamp(40px, 6vh, 80px);
+  padding: clamp(80px, 10vh, 140px) clamp(28px, 5vw, 80px) clamp(40px, 6vh, 80px);
 }
 .signet-grid .copy { max-width: 560px; }
 .signet-grid h1 { font-size: clamp(48px, 6vw, 92px); }
 .signet-stage {
   position: relative;
   width: 100%;
-  height: clamp(560px, 86vh, 920px);
+  height: clamp(480px, 72vh, 780px);
+  padding: clamp(24px, 4vw, 60px);
+}
+.signet-stage .signet-ring-3d {
+  inset: clamp(24px, 4vw, 60px);
+  width: auto;
+  height: auto;
 }
 .signet-ring-3d {
   position: absolute;
