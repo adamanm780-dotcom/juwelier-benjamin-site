@@ -38,6 +38,12 @@ const milestones = [
     title: "Drei Generationen.",
     body:
       "Familiengeführt mit eigener Werkstatt und persönlicher Beratung — Tradition, Handwerk und Vertrauen seit 1965."
+  },
+  {
+    year: "2026",
+    title: "Neue Filiale Wilhelmstraße.",
+    body:
+      "Eröffnung einer zweiten Adresse in der Wiesbadener Wilhelmstraße — ein neues Schaufenster für Couture, Hochzeit und Atelier-Sonderanfertigungen."
   }
 ];
 
