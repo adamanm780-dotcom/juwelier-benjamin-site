@@ -158,7 +158,7 @@ export default function Home() {
           <p className="eyebrow">PERSÖNLICH. DISKRET.<br />FAIRE PREISE.</p>
           <h2>Goldankauf<br />zum <i>Marktpreis.</i></h2>
           <p className="body-text">
-            Wir kaufen Gold, Silber, Platin, Münzen und Luxusuhren — diskret,
+            Wir kaufen Gold, Silber, Münzen und Luxusuhren — diskret,
             mit persönlicher Bewertung statt anonymer Pauschale.
           </p>
           <a className="link-line plus" href="/goldankauf">GOLDANKAUF ANFRAGEN</a>

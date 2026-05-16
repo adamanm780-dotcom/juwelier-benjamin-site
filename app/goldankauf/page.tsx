@@ -9,7 +9,6 @@ import PreciousBar from "../components/PreciousBar";
 const goldCategories = [
   "Gold (333 – 999 Legierungen)",
   "Silber (Besteck, Schmuck, Barren)",
-  "Platin",
   "Münzen (Gold-, Silber-, Sammlermünzen)",
   "Luxusuhren (Gebraucht & Vintage)",
   "Schmuckstücke",
@@ -25,7 +24,7 @@ export default function GoldankaufPage() {
   const subEyebrow = isSilver ? "PERSÖNLICH. DISKRET. FAIR." : "PERSÖNLICH. DISKRET. FAIR.";
   const introBody = isSilver
     ? "Wir kaufen Silber, Silberbesteck und Sterling-Schmuck — persönlich, diskret und zum tagesaktuellen Marktpreis."
-    : "Wir kaufen Gold, Silber, Platin, Münzen und Luxusuhren — persönlich, diskret und zum tagesaktuellen Marktpreis.";
+    : "Wir kaufen Gold, Silber, Münzen und Luxusuhren — persönlich, diskret und zum tagesaktuellen Marktpreis.";
 
   return (
     <main className={`shell subpage${isSilver ? " silver-mode" : ""}`}>

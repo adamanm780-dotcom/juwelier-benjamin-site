@@ -75,7 +75,7 @@ export default function ShopPage() {
         <div className="content-block consultation" data-reveal>
           <h2>Nicht das Richtige gefunden?<br /><i>Wir fertigen es für Sie.</i></h2>
           <p className="body-text">
-            Sonderanfertigungen nach Ihren Wünschen — in Gold, Silber oder Platin.
+            Sonderanfertigungen nach Ihren Wünschen — in Gold oder Silber.
             Wiesbadener Altstadt, Langgasse 26.
           </p>
           <div className="cta-row">
