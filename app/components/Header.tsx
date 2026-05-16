@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 
 const links = [
+  { href: "/", label: "HOME" },
   { href: "/geschichte", label: "GESCHICHTE" },
   { href: "/shop", label: "SHOP" },
   { href: "/goldankauf", label: "GOLDANKAUF" },
@@ -71,6 +72,15 @@ export default function Header() {
         aria-hidden={!open}
       >
         <div className="mobile-menu-inner">
+          <button
+            type="button"
+            className="mobile-menu-close"
+            aria-label="Menü schließen"
+            onClick={() => setOpen(false)}
+          >
+            <span />
+            <span />
+          </button>
           <span className="mobile-menu-eyebrow">JUWELIER BENJAMIN</span>
           <span className="mobile-menu-rule" />
           <nav className="mobile-menu-nav">
