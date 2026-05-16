@@ -5,39 +5,39 @@ import { useEffect, useRef } from "react";
 const milestones = [
   {
     year: "1965",
-    title: "Die Gründung.",
+    title: "Familientradition.",
     body:
-      "Yacoub Benjamin eröffnet seine kleine Goldschmiede — der Grundstein einer Familientradition, die bis heute lebendig ist."
-  },
-  {
-    year: "1980er",
-    title: "Eigene Werkstatt.",
-    body:
-      "Die Werkstatt wird Herzstück des Hauses. Sonderanfertigungen, Reparaturen und Trauringe entstehen ausschließlich vor Ort."
+      "Die Familie Benjamin ist seit 1965 im Gold- und Silberhandwerk tätig — der Grundstein einer Leidenschaft, die über Generationen wächst."
   },
   {
     year: "1995",
-    title: "Generation Zwei.",
+    title: "Ankunft in Wiesbaden.",
     body:
-      "Die zweite Generation übernimmt Verantwortung. Das Haus wächst, ohne seinen handwerklichen Kern zu verlieren."
+      "Martin und Eduard Benjamin eröffnen die erste deutsche Filiale in der Wellritzstraße 35 — der Beginn von Juwelier Benjamin in Deutschland."
+  },
+  {
+    year: "2008",
+    title: "Mainz, Lotharstraße.",
+    body:
+      "Gemeinsam mit Aydin und Binno Benjamin entsteht der zweite Standort in der Mainzer Innenstadt — auf 130 m² für hochwertigen Schmuck und Luxusuhren."
   },
   {
     year: "2010",
-    title: "Wiesbadener Altstadt.",
+    title: "Mainzer Altstadt.",
     body:
-      "Der heutige Standort in der Langgasse 26 wird zum festen Anker — mitten im Herzen der Wiesbadener Altstadt."
+      "Aydin Benjamin eröffnet im September die Filiale in der Fischtorstraße 7 und übernimmt im Dezember zusätzlich den Standort in der Lotharstraße."
   },
   {
-    year: "2020",
-    title: "Diskreter Goldankauf.",
+    year: "2013",
+    title: "Langgasse 26.",
     body:
-      "Ankauf von Gold, Silber, Platin und Luxusuhren wird etabliert — persönliche Bewertung statt anonymer Pauschale."
+      "Martin Benjamin eröffnet im Mai den heutigen Standort in der Langgasse 26 — mitten im Herzen der Wiesbadener Altstadt."
   },
   {
     year: "Heute",
     title: "Drei Generationen.",
     body:
-      "Familiengeführt seit 1965 — mit eigener Werkstatt, persönlicher Beratung und einem Versprechen: echtes Handwerk auf höchstem Niveau."
+      "Familiengeführt mit eigener Werkstatt und persönlicher Beratung — Tradition, Handwerk und Vertrauen seit 1965."
   }
 ];
 

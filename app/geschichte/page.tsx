@@ -38,10 +38,11 @@ export default function GeschichtePage() {
         <div className="content-block" data-reveal>
           <h2>Drei Generationen.<br /><i>Ein Versprechen.</i></h2>
           <p className="body-text">
-            Was 1965 als kleine Goldschmiede begann, ist heute ein etabliertes
-            Juwelierhaus mit eigener Werkstatt in der Wiesbadener Altstadt.
-            Geblieben ist das Bekenntnis zu echtem Handwerk, persönlicher Beratung
-            und langfristigen Kundenbeziehungen.
+            Was 1965 als Familientradition im Gold- und Silberhandwerk begann
+            und 1995 mit der ersten deutschen Filiale in Wiesbaden Wurzeln schlug,
+            ist heute ein etabliertes Juwelierhaus mit eigener Werkstatt in der
+            Wiesbadener Altstadt. Geblieben ist das Bekenntnis zu echtem Handwerk,
+            persönlicher Beratung und langfristigen Kundenbeziehungen.
           </p>
         </div>
 
