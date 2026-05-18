@@ -1,9 +1,7 @@
-import ScrollRing from "./ScrollRing";
-import GoldLine from "./GoldLine";
 import Reveal from "./Reveal";
-import HeroParallax from "./HeroParallax";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
+import OreoScrollAnimation from "./components/OreoScrollAnimation";
 
 const collections = [
   { title: "RINGE", image: "/assets/ref-card-necklace.png" },
@@ -12,19 +10,10 @@ const collections = [
   { title: "ANHÄNGER", image: "/assets/ref-card-bracelet.png" }
 ];
 
-const stats = [
-  { value: "1965", label: "Handwerk seit" },
-  { value: "60+", label: "Jahre Tradition" },
-  { value: "100%", label: "Familiengeführt" },
-  { value: "1", label: "Standort Wiesbaden" }
-];
-
 export default function Home() {
   return (
     <main className="shell">
       <Reveal />
-      <HeroParallax />
-      <ScrollRing />
       <Header />
 
       <aside className="left-rail" aria-hidden="true">
@@ -32,73 +21,45 @@ export default function Home() {
         <span />
         <span />
         <span />
-        <div className="scroll-note">
-          <div className="mouse"><i /></div>
-          <small>SCROLLEN, UM<br />UNSERE WELT<br />ZU ERLEBEN</small>
-        </div>
       </aside>
 
-      <GoldLine />
+      <div className="hero-scroll-wrap">
+        <section className="hero section">
+          <OreoScrollAnimation />
 
-      <section className="hero section">
-        <div className="hero-layer hero-layer-sky" data-parallax="0.25" aria-hidden="true">
-          <video
-            src="/assets/video/hindi.mp4"
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="auto"
-          />
-        </div>
-        <div className="hero-layer hero-layer-mountains" data-parallax="0.55" aria-hidden="true" />
-        <div className="hero-layer hero-layer-cliffs" data-parallax="0.95" aria-hidden="true" />
-        <div className="hero-layer hero-layer-column" data-parallax="1.4" aria-hidden="true" />
-
-        <div className="hero-shard shard-1a" data-parallax="0.7" aria-hidden="true" />
-        <div className="hero-shard shard-1b" data-parallax="1.6" aria-hidden="true" />
-        <div className="hero-shard shard-2a" data-parallax="1.1" aria-hidden="true" />
-        <div className="hero-shard shard-2b" data-parallax="0.5" aria-hidden="true" />
-        <div className="hero-shard shard-3a" data-parallax="1.8" aria-hidden="true" />
-        <div className="hero-shard shard-3b" data-parallax="0.85" aria-hidden="true" />
-        <div className="hero-shard shard-3c" data-parallax="1.3" aria-hidden="true" />
-
-        <div className="hero-copy copy" data-reveal>
-          <p className="eyebrow">FAMILIENGEFÜHRT SEIT 1965</p>
-          <h1>Meisterhafte<br /><i>Juwelierkunst</i><br />mit Tradition.</h1>
-          <span className="rule" />
-          <p className="body-text">
-            In der Wiesbadener Altstadt — für Schmuck, Uhren, Trauringe,
-            Sonderanfertigungen und diskreten Goldankauf auf höchstem Niveau.
-          </p>
-          <a className="link-line" href="/shop">KOLLEKTIONEN ENTDECKEN</a>
-        </div>
-
-        <div className="hero-visual">
-          <div className="hero-orbit" />
-        </div>
-
-        <div className="ring-anchor ring-anchor-1" data-ring-anchor="1" aria-hidden="true" />
-
-        <div className="hero-side">
-          <div className="hero-index">
-            <strong>01</strong>
-            <span>02</span>
-            <span>03</span>
-            <span>04</span>
-            <span>05</span>
-            <span>06</span>
+          <div className="hero-copy copy" data-reveal>
+            <p className="eyebrow">FAMILIENGEFÜHRT SEIT 1965</p>
+            <h1>Meisterhafte<br /><i>Juwelierkunst</i><br />mit Tradition.</h1>
+            <span className="rule" />
+            <p className="body-text">
+              Im Herzen von Wiesbaden — für Schmuck, Uhren, Trauringe,
+              Sonderanfertigungen und diskreten Goldankauf auf höchstem Niveau.
+            </p>
+            <a className="link-line" href="/shop">KOLLEKTIONEN ENTDECKEN</a>
           </div>
 
-          <div className="hero-info">
-            <b>SEIT 1965</b>
-            <p>Goldschmiedetradition<br />in Wiesbaden,<br />eigene Werkstatt.</p>
-            <a href="/goldankauf"><button className="circle-btn" aria-label="Mehr anzeigen">+</button></a>
-          </div>
-        </div>
+          <div className="hero-visual" aria-hidden="true" />
 
-        <div className="hero-arrow">⌄</div>
-      </section>
+          <div className="hero-side">
+            <div className="hero-index">
+              <strong>01</strong>
+              <span>02</span>
+              <span>03</span>
+              <span>04</span>
+              <span>05</span>
+              <span>06</span>
+            </div>
+
+            <div className="hero-info">
+              <b>SEIT 1965</b>
+              <p>Goldschmiedetradition<br />in Wiesbaden,<br />eigene Werkstatt.</p>
+              <a href="/goldankauf"><button className="circle-btn" aria-label="Mehr anzeigen">+</button></a>
+            </div>
+          </div>
+
+          <div className="hero-arrow">⌄</div>
+        </section>
+      </div>
 
       <section className="atelier section">
         <div className="atelier-copy copy" data-reveal>
@@ -120,7 +81,6 @@ export default function Home() {
 
         <div className="atelier-media">
           <img className="craft-photo" src="/assets/atelier.png" alt="Goldschmied im Atelier" />
-          <div className="ring-anchor ring-anchor-2" data-ring-anchor="2" aria-hidden="true" />
           <div className="atelier-badge">
             <span>JUWELIER BENJAMIN</span>
             <b>SEIT<br />1965</b>
@@ -137,8 +97,6 @@ export default function Home() {
           </div>
           <a className="link-line small-top-link" href="/shop">ZUM GESAMTEN SHOP</a>
         </div>
-
-        <div className="ring-anchor ring-anchor-3" data-ring-anchor="3" aria-hidden="true" />
 
         <div className="cards" data-reveal>
           {collections.map((item) => (
@@ -174,9 +132,8 @@ export default function Home() {
       </section>
 
       <section className="bespoke section tight">
-        <div className="ring-anchor ring-anchor-4" data-ring-anchor="4" aria-hidden="true" />
         <div className="bespoke-image">
-          <img src="/assets/store-interior.png" alt="Juwelier Benjamin – Verkaufsraum in der Wiesbadener Altstadt" />
+          <img src="/assets/store-interior.png" alt="Juwelier Benjamin – Verkaufsraum im Herzen von Wiesbaden" />
         </div>
         <div className="bespoke-copy" data-reveal>
           <div className="seal">B</div>
@@ -194,7 +151,7 @@ export default function Home() {
       <section className="salons section tight">
         <div className="salons-copy copy" data-reveal>
           <p className="eyebrow">WIR SIND FÜR SIE DA</p>
-          <h2>Wiesbadener Altstadt.</h2>
+          <h2>Im Herzen von Wiesbaden.</h2>
           <p className="body-text">
             Besuchen Sie uns in der Langgasse 26 oder vereinbaren Sie einen
             persönlichen Termin. Wir nehmen uns Zeit für Sie.
@@ -204,9 +161,9 @@ export default function Home() {
 
         <div className="salon-grid" data-reveal>
           <article className="salon-card">
-            <img src="/assets/salon-munich.png" alt="Wiesbaden Altstadt" />
+            <img src="/assets/salon-munich.png" alt="Juwelier Benjamin Wiesbaden" />
             <div className="salon-text">
-              <h3>WIESBADEN ALTSTADT</h3>
+              <h3>IM HERZEN VON WIESBADEN</h3>
               <p>Langgasse 26<br />65183 Wiesbaden</p>
               <a href="/standorte">ZUM STANDORT  ›</a>
             </div>
@@ -239,9 +196,9 @@ export default function Home() {
       <section className="map section">
         <div className="map-copy copy" data-reveal>
           <p className="eyebrow">SO FINDEN SIE UNS</p>
-          <h2>Langgasse 26.<br /><i>Wiesbadener Altstadt.</i></h2>
+          <h2>Langgasse 26.<br /><i>Im Herzen von Wiesbaden.</i></h2>
           <p className="body-text">
-            Mitten in der Wiesbadener Altstadt — wenige Schritte vom Marktplatz
+            Im Herzen von Wiesbaden — wenige Schritte vom Marktplatz
             und der Marktkirche entfernt. Wir freuen uns auf Ihren Besuch.
           </p>
         </div>
