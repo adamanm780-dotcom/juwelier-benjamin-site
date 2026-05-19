@@ -133,21 +133,11 @@ export default function HomeHero() {
         <img ref={frameImgRef} src={frameSrc(0)} alt="" />
       </div>
 
-      <div className="gh-copy" data-reveal>
-        <p className="eyebrow">FAMILIENGEFÜHRT SEIT 1965</p>
+      <div className="gh-copy gh-copy-hauch" data-reveal>
         <h1>
-          Meisterhafte
-          <br />
-          <i>Juwelierkunst</i>
-          <br />
-          mit Tradition.
+          <span className="hauch-lead">Ein Hauch von Luxus</span>
+          <span className="hauch-tail">mit Tradition</span>
         </h1>
-        <span className="rule" />
-        <p className="body-text">
-          Im Herzen von Wiesbaden — für Schmuck, Uhren, Trauringe,
-          Sonderanfertigungen und diskreten Goldankauf auf höchstem Niveau.
-        </p>
-        <a className="link-line" href="/shop">KOLLEKTIONEN ENTDECKEN</a>
       </div>
     </section>
   );

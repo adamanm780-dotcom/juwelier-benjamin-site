@@ -1175,6 +1175,36 @@ i { color: var(--gold-soft); font-style: italic; font-weight: 400; }
   display: inline-block;
   margin-top: 22px;
 }
+.home-hero .gh-copy-hauch {
+  max-width: none;
+  width: 100%;
+}
+.home-hero .gh-copy-hauch h1 {
+  display: grid;
+  gap: clamp(6px, 1vh, 16px);
+  margin: 0;
+  line-height: 0.95;
+  text-align: center;
+}
+.home-hero .hauch-lead {
+  font-family: var(--font-serif), Georgia, serif;
+  font-weight: 300;
+  font-size: clamp(64px, 10vw, 184px);
+  letter-spacing: -0.012em;
+  color: #f5ecd9;
+  white-space: nowrap;
+}
+.home-hero .hauch-tail {
+  font-family: var(--font-serif), Georgia, serif;
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(28px, 3.6vw, 64px);
+  color: var(--gold-soft, rgba(200, 165, 110, 0.85));
+  letter-spacing: 0.005em;
+}
+@media (max-width: 720px) {
+  .home-hero .hauch-lead { white-space: normal; font-size: clamp(48px, 14vw, 96px); }
+}
 @media (max-width: 720px) {
   .home-hero .gh-layer-frames { width: clamp(320px, 82vw, 540px); top: 50%; }
   .home-hero .gh-layer-lay2 { width: clamp(280px, 70vw, 480px); }
