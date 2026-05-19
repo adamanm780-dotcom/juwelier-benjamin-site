@@ -1252,7 +1252,9 @@ i { color: var(--gold-soft); font-style: italic; font-weight: 400; }
 .bar-stage-wrap {
   position: relative;
   width: 100%;
-  height: clamp(460px, 66vh, 720px);
+  max-width: clamp(440px, 48vw, 720px);
+  aspect-ratio: 1 / 1;
+  margin: 0 auto;
   display: grid;
   place-items: center;
 }
@@ -1310,7 +1312,7 @@ i { color: var(--gold-soft); font-style: italic; font-weight: 400; }
   .subpage-hero:has(.bar-stage-wrap) {
     grid-template-columns: 1fr;
   }
-  .bar-stage-wrap { height: clamp(340px, 50vh, 460px); order: -1; }
+  .bar-stage-wrap { max-width: min(92vw, 460px); order: -1; }
 }
 
 .shell.subpage:has(.signet-track) { overflow: visible; overflow-x: clip; }

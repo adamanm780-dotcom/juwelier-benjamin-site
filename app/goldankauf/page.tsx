@@ -1,6 +1,15 @@
+"use client";
+
+import { useState } from "react";
+import dynamic from "next/dynamic";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import Reveal from "../Reveal";
+
+const PreciousBar = dynamic(() => import("../components/PreciousBar"), {
+  ssr: false,
+  loading: () => <div className="precious-bar-stage" aria-hidden />
+});
 
 const goldCategories = [
   "Gold (333 – 999 Legierungen)",
@@ -13,23 +22,43 @@ const goldCategories = [
 ];
 
 export default function GoldankaufPage() {
+  const [mode, setMode] = useState<"gold" | "silver">("gold");
+  const isSilver = mode === "silver";
+
   return (
-    <main className="shell subpage">
+    <main className={`shell subpage${isSilver ? " silver-mode" : ""}`}>
       <Reveal />
       <Header />
 
       <section className="subpage-hero section">
+        <div className="bar-stage-wrap">
+          <PreciousBar
+            mode={mode}
+            onToggle={() => setMode((prev) => (prev === "silver" ? "gold" : "silver"))}
+          />
+          <div className="bar-stage-hint">
+            <small>KLICKEN, UM ZU WECHSELN</small>
+            <strong>{isSilver ? "AG · 999.0" : "AU · 999.9"}</strong>
+          </div>
+        </div>
+
         <div className="copy" data-reveal>
+          <img
+            className="metal-emblem"
+            src={isSilver ? "/assets/silbi.png" : "/assets/goldi.png"}
+            alt={isSilver ? "Juwelier Benjamin Silber Emblem" : "Juwelier Benjamin Gold Emblem"}
+          />
           <p className="eyebrow">PERSÖNLICH. DISKRET. FAIR.</p>
           <h1>
-            Goldankauf
+            {isSilver ? "Silberankauf" : "Goldankauf"}
             <br />
             zum <i>Marktpreis.</i>
           </h1>
           <span className="rule" />
           <p className="body-text">
-            Wir kaufen Gold, Silber, Münzen und Luxusuhren — persönlich, diskret
-            und zum tagesaktuellen Marktpreis.
+            {isSilver
+              ? "Wir kaufen Silber, Silberbesteck und Sterling-Schmuck — persönlich, diskret und zum tagesaktuellen Marktpreis."
+              : "Wir kaufen Gold, Silber, Münzen und Luxusuhren — persönlich, diskret und zum tagesaktuellen Marktpreis."}
           </p>
         </div>
       </section>
@@ -37,7 +66,7 @@ export default function GoldankaufPage() {
       <section className="content-section section">
         <div className="content-block" data-reveal>
           <h2>
-            Gold verkaufen.
+            {isSilver ? "Silber verkaufen." : "Gold verkaufen."}
             <br />
             <i>Mit Vertrauen.</i>
           </h2>
@@ -49,20 +78,22 @@ export default function GoldankaufPage() {
           </p>
         </div>
 
-        <div className="content-block altgold-block has-figure" data-reveal>
+        <div className={`content-block altgold-block${isSilver ? "" : " has-figure"}`} data-reveal>
           <p className="eyebrow">WAS WIR ANKAUFEN</p>
           <div className="altgold-figure-row">
-            <figure className="altgold-figure">
-              <img
-                src="/assets/altgold.webp"
-                alt="Altgold-Konvolut — Ketten, Münzen, Anhänger und Ringe, wie wir sie täglich ankaufen"
-                width={1448}
-                height={1086}
-                loading="lazy"
-                decoding="async"
-              />
-              <figcaption>Altgold-Konvolut · Ankaufstand 2026</figcaption>
-            </figure>
+            {!isSilver && (
+              <figure className="altgold-figure">
+                <img
+                  src="/assets/altgold.webp"
+                  alt="Altgold-Konvolut — Ketten, Münzen, Anhänger und Ringe, wie wir sie täglich ankaufen"
+                  width={1448}
+                  height={1086}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption>Altgold-Konvolut · Ankaufstand 2026</figcaption>
+              </figure>
+            )}
             <ul className="cat-list">
               {goldCategories.map((c) => (
                 <li key={c}>
@@ -102,7 +133,7 @@ export default function GoldankaufPage() {
           </p>
           <div className="cta-row">
             <a href="/kontakt">
-              <button>GOLDANKAUF ANFRAGEN</button>
+              <button>{isSilver ? "SILBERANKAUF ANFRAGEN" : "GOLDANKAUF ANFRAGEN"}</button>
             </a>
             <a className="link-line" href="/standorte">
               STANDORT ANSEHEN
