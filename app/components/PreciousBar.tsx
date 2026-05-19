@@ -17,7 +17,9 @@ interface Props {
 }
 
 interface ModeStyle {
-  baseColor: number;
+  barColor: number;
+  coinColor: number;
+  chainColor: number;
   warmTint: string;
   coolTint: string;
   warmGlow: number;
@@ -29,11 +31,15 @@ interface ModeStyle {
   purity: string;
   serial: string;
   weight: string;
+  coinFaceLabel: string;
+  coinFaceSubLabel: string;
 }
 
 const STYLES: Record<BarMode, ModeStyle> = {
   gold: {
-    baseColor: 0xc98a2b,
+    barColor: 0xc98a2b,
+    coinColor: 0xd99030,
+    chainColor: 0xe89020,
     warmTint: "rgba(255,216,168,0.55)",
     coolTint: "rgba(255,250,228,0.45)",
     warmGlow: 0xfff4d6,
@@ -44,10 +50,14 @@ const STYLES: Record<BarMode, ModeStyle> = {
     metalLabel: "FINE GOLD",
     purity: "999.9",
     serial: "No. AU · 042719",
-    weight: "1000 g"
+    weight: "100 g",
+    coinFaceLabel: "1 OZ FINE GOLD",
+    coinFaceSubLabel: "AU · 999.9"
   },
   silver: {
-    baseColor: 0xd9d9d9,
+    barColor: 0xd9d9d9,
+    coinColor: 0xcfcfcf,
+    chainColor: 0xdadada,
     warmTint: "rgba(220,232,245,0.45)",
     coolTint: "rgba(245,250,255,0.5)",
     warmGlow: 0xeaf0ff,
@@ -58,18 +68,20 @@ const STYLES: Record<BarMode, ModeStyle> = {
     metalLabel: "FINE SILVER",
     purity: "999.0",
     serial: "No. AG · 042719",
-    weight: "1000 g"
+    weight: "100 g",
+    coinFaceLabel: "1 OZ FINE SILVER",
+    coinFaceSubLabel: "AG · 999.0"
   }
 };
 
 function buildBar({
-  L = 3.2,
-  W = 1.3,
-  H = 0.62,
-  taperL = 0.14,
-  taperW = 0.1,
-  bevel = 0.085,
-  cornerR = 0.12,
+  L = 2.3,
+  W = 1.05,
+  H = 0.32,
+  taperL = 0.1,
+  taperW = 0.075,
+  bevel = 0.065,
+  cornerR = 0.085,
   bevelSegs = 14,
   cornerSegs = 12
 } = {}) {
@@ -183,10 +195,8 @@ function buildBar({
     }
     for (let i = 0; i < N; i++) {
       const s = segLen[i] / total;
-      const u = s * 0.1;
-      const v = yNorm;
-      uvs[(r * N + i) * 2] = u;
-      uvs[(r * N + i) * 2 + 1] = v;
+      uvs[(r * N + i) * 2] = s * 0.1;
+      uvs[(r * N + i) * 2 + 1] = yNorm;
     }
   }
   uvs[botCenter * 2] = 0.05;
@@ -215,8 +225,8 @@ function buildBar({
 
 function makeStampBump(style: ModeStyle) {
   const c = document.createElement("canvas");
-  c.width = 2048;
-  c.height = 1024;
+  c.width = 1024;
+  c.height = 512;
   const ctx = c.getContext("2d")!;
   const W = c.width;
   const H = c.height;
@@ -224,36 +234,36 @@ function makeStampBump(style: ModeStyle) {
   ctx.fillRect(0, 0, W, H);
 
   ctx.globalAlpha = 0.55;
-  for (let i = 0; i < 420; i++) {
+  for (let i = 0; i < 220; i++) {
     const x = Math.random() * W;
     const y = Math.random() * H;
-    const len = 40 + Math.random() * 320;
+    const len = 20 + Math.random() * 160;
     const ang = Math.random() * Math.PI * 2;
     ctx.strokeStyle = Math.random() > 0.5 ? "#4a4a4a" : "#b0b0b0";
-    ctx.lineWidth = 0.6 + Math.random() * 1.4;
+    ctx.lineWidth = 0.5 + Math.random() * 1.0;
     ctx.beginPath();
     ctx.moveTo(x, y);
     ctx.lineTo(x + Math.cos(ang) * len, y + Math.sin(ang) * len);
     ctx.stroke();
   }
   ctx.globalAlpha = 0.75;
-  for (let i = 0; i < 45; i++) {
+  for (let i = 0; i < 30; i++) {
     const x = Math.random() * W;
     const y = Math.random() * H;
-    const len = 80 + Math.random() * 380;
+    const len = 40 + Math.random() * 190;
     const ang = Math.random() * Math.PI * 2;
     ctx.strokeStyle = "#2a2a2a";
-    ctx.lineWidth = 1.0 + Math.random() * 1.8;
+    ctx.lineWidth = 0.7 + Math.random() * 1.3;
     ctx.beginPath();
     ctx.moveTo(x, y);
     ctx.lineTo(x + Math.cos(ang) * len, y + Math.sin(ang) * len);
     ctx.stroke();
   }
   ctx.globalAlpha = 0.65;
-  for (let i = 0; i < 90; i++) {
+  for (let i = 0; i < 50; i++) {
     const x = Math.random() * W;
     const y = Math.random() * H;
-    const r = 2 + Math.random() * 7;
+    const r = 1 + Math.random() * 4;
     const g = ctx.createRadialGradient(x, y, 0, x, y, r);
     g.addColorStop(0, "#303030");
     g.addColorStop(1, "rgba(128,128,128,0)");
@@ -267,18 +277,18 @@ function makeStampBump(style: ModeStyle) {
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   ctx.fillStyle = "#0a0a0a";
-  const CX = W / 2 + 100;
-  ctx.font = '800 170px "Helvetica Neue", Arial, sans-serif';
-  ctx.fillText(style.metalLabel, CX, 260);
-  ctx.font = '900 340px "Helvetica Neue", Arial, sans-serif';
-  ctx.fillText(style.purity, CX, 560);
-  ctx.font = '700 140px "Helvetica Neue", Arial, sans-serif';
-  ctx.fillText(style.weight, CX, 790);
-  ctx.font = '600 76px "Helvetica Neue", Arial, sans-serif';
-  ctx.fillText(style.serial, CX, 920);
+  const CX = W / 2 + 50;
+  ctx.font = '800 85px "Helvetica Neue", Arial, sans-serif';
+  ctx.fillText(style.metalLabel, CX, 130);
+  ctx.font = '900 170px "Helvetica Neue", Arial, sans-serif';
+  ctx.fillText(style.purity, CX, 280);
+  ctx.font = '700 70px "Helvetica Neue", Arial, sans-serif';
+  ctx.fillText(style.weight, CX, 395);
+  ctx.font = '600 38px "Helvetica Neue", Arial, sans-serif';
+  ctx.fillText(style.serial, CX, 460);
   ctx.strokeStyle = "#1a1a1a";
-  ctx.lineWidth = 14;
-  ctx.strokeRect(320, 100, W - 440, H - 200);
+  ctx.lineWidth = 7;
+  ctx.strokeRect(160, 50, W - 220, H - 100);
 
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.NoColorSpace;
@@ -288,18 +298,18 @@ function makeStampBump(style: ModeStyle) {
 
 function makeRough(style: ModeStyle) {
   const c = document.createElement("canvas");
-  c.width = 2048;
-  c.height = 1024;
+  c.width = 1024;
+  c.height = 512;
   const ctx = c.getContext("2d")!;
   const W = c.width;
   const H = c.height;
   ctx.fillStyle = "#b4b4b4";
   ctx.fillRect(0, 0, W, H);
 
-  for (let i = 0; i < 22; i++) {
+  for (let i = 0; i < 14; i++) {
     const x = Math.random() * W;
     const y = Math.random() * H;
-    const r = 180 + Math.random() * 380;
+    const r = 90 + Math.random() * 190;
     const g = ctx.createRadialGradient(x, y, 0, x, y, r);
     const bright = Math.random() > 0.5;
     const v = bright ? "rgba(210,210,210,0.35)" : "rgba(110,110,110,0.32)";
@@ -310,11 +320,11 @@ function makeRough(style: ModeStyle) {
   }
 
   ctx.save();
-  for (let i = 0; i < 14; i++) {
-    const x = 100 + Math.random() * (W - 200);
-    const y = 100 + Math.random() * (H - 200);
-    const rx = 60 + Math.random() * 140;
-    const ry = 35 + Math.random() * 70;
+  for (let i = 0; i < 10; i++) {
+    const x = 50 + Math.random() * (W - 100);
+    const y = 50 + Math.random() * (H - 100);
+    const rx = 30 + Math.random() * 70;
+    const ry = 18 + Math.random() * 35;
     const ang = Math.random() * Math.PI * 2;
     ctx.translate(x, y);
     ctx.rotate(ang);
@@ -329,40 +339,40 @@ function makeRough(style: ModeStyle) {
   }
   ctx.restore();
 
-  ctx.globalAlpha = 0.08;
-  for (let i = 0; i < 3500; i++) {
+  ctx.globalAlpha = 0.1;
+  for (let i = 0; i < 1400; i++) {
     const x = Math.random() * W;
     const y = Math.random() * H;
-    const len = 8 + Math.random() * 70;
+    const len = 4 + Math.random() * 35;
     const ang = Math.random() * Math.PI * 2;
     ctx.strokeStyle = Math.random() > 0.5 ? "#f0f0f0" : "#606060";
-    ctx.lineWidth = 0.3 + Math.random() * 0.7;
+    ctx.lineWidth = 0.3 + Math.random() * 0.6;
     ctx.beginPath();
     ctx.moveTo(x, y);
     ctx.lineTo(x + Math.cos(ang) * len, y + Math.sin(ang) * len);
     ctx.stroke();
   }
-  ctx.globalAlpha = 0.18;
-  for (let i = 0; i < 120; i++) {
+  ctx.globalAlpha = 0.2;
+  for (let i = 0; i < 70; i++) {
     const x = Math.random() * W;
     const y = Math.random() * H;
-    const len = 80 + Math.random() * 260;
+    const len = 40 + Math.random() * 130;
     const ang = Math.random() * Math.PI * 2;
     ctx.strokeStyle = Math.random() > 0.5 ? "#ffffff" : "#4a4a4a";
-    ctx.lineWidth = 0.8 + Math.random() * 1.2;
+    ctx.lineWidth = 0.7 + Math.random() * 1.0;
     ctx.beginPath();
     ctx.moveTo(x, y);
     ctx.lineTo(x + Math.cos(ang) * len, y + Math.sin(ang) * len);
     ctx.stroke();
   }
-  ctx.globalAlpha = 0.32;
-  for (let i = 0; i < 18; i++) {
+  ctx.globalAlpha = 0.34;
+  for (let i = 0; i < 12; i++) {
     const x = Math.random() * W;
     const y = Math.random() * H;
-    const len = 120 + Math.random() * 400;
+    const len = 60 + Math.random() * 200;
     const ang = Math.random() * Math.PI * 2;
     ctx.strokeStyle = "#ffffff";
-    ctx.lineWidth = 1.1 + Math.random() * 1.6;
+    ctx.lineWidth = 1.0 + Math.random() * 1.3;
     ctx.beginPath();
     ctx.moveTo(x, y);
     ctx.lineTo(x + Math.cos(ang) * len, y + Math.sin(ang) * len);
@@ -371,26 +381,26 @@ function makeRough(style: ModeStyle) {
   ctx.globalAlpha = 1.0;
 
   ctx.fillStyle = "rgba(220,220,220,0.18)";
-  ctx.fillRect(0, 0, W, 80);
-  ctx.fillRect(0, H - 80, W, 80);
-  ctx.fillRect(0, 0, 80, H);
-  ctx.fillRect(W - 80, 0, 80, H);
+  ctx.fillRect(0, 0, W, 40);
+  ctx.fillRect(0, H - 40, W, 40);
+  ctx.fillRect(0, 0, 40, H);
+  ctx.fillRect(W - 40, 0, 40, H);
 
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   ctx.fillStyle = "#5a5a5a";
-  const CX = W / 2 + 100;
-  ctx.font = '800 170px "Helvetica Neue", Arial, sans-serif';
-  ctx.fillText(style.metalLabel, CX, 260);
-  ctx.font = '900 340px "Helvetica Neue", Arial, sans-serif';
-  ctx.fillText(style.purity, CX, 560);
-  ctx.font = '700 140px "Helvetica Neue", Arial, sans-serif';
-  ctx.fillText(style.weight, CX, 790);
-  ctx.font = '600 76px "Helvetica Neue", Arial, sans-serif';
-  ctx.fillText(style.serial, CX, 920);
+  const CX = W / 2 + 50;
+  ctx.font = '800 85px "Helvetica Neue", Arial, sans-serif';
+  ctx.fillText(style.metalLabel, CX, 130);
+  ctx.font = '900 170px "Helvetica Neue", Arial, sans-serif';
+  ctx.fillText(style.purity, CX, 280);
+  ctx.font = '700 70px "Helvetica Neue", Arial, sans-serif';
+  ctx.fillText(style.weight, CX, 395);
+  ctx.font = '600 38px "Helvetica Neue", Arial, sans-serif';
+  ctx.fillText(style.serial, CX, 460);
   ctx.strokeStyle = "#6a6a6a";
-  ctx.lineWidth = 14;
-  ctx.strokeRect(320, 100, W - 440, H - 200);
+  ctx.lineWidth = 7;
+  ctx.strokeRect(160, 50, W - 220, H - 100);
 
   const t = new THREE.CanvasTexture(c);
   t.anisotropy = 16;
@@ -399,28 +409,28 @@ function makeRough(style: ModeStyle) {
 
 function makeColorMap(style: ModeStyle) {
   const c = document.createElement("canvas");
-  c.width = 2048;
-  c.height = 1024;
+  c.width = 1024;
+  c.height = 512;
   const ctx = c.getContext("2d")!;
   const W = c.width;
   const H = c.height;
   ctx.fillStyle = "#ffffff";
   ctx.fillRect(0, 0, W, H);
 
-  for (let i = 0; i < 14; i++) {
+  for (let i = 0; i < 10; i++) {
     const x = Math.random() * W;
     const y = Math.random() * H;
-    const r = 200 + Math.random() * 420;
+    const r = 100 + Math.random() * 210;
     const g = ctx.createRadialGradient(x, y, 0, x, y, r);
     g.addColorStop(0, style.warmTint);
     g.addColorStop(1, style.warmTint.replace(/0\.\d+\)$/, "0)"));
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, W, H);
   }
-  for (let i = 0; i < 8; i++) {
+  for (let i = 0; i < 6; i++) {
     const x = Math.random() * W;
     const y = Math.random() * H;
-    const r = 180 + Math.random() * 360;
+    const r = 90 + Math.random() * 180;
     const g = ctx.createRadialGradient(x, y, 0, x, y, r);
     g.addColorStop(0, style.coolTint);
     g.addColorStop(1, style.coolTint.replace(/0\.\d+\)$/, "0)"));
@@ -428,10 +438,10 @@ function makeColorMap(style: ModeStyle) {
     ctx.fillRect(0, 0, W, H);
   }
   ctx.globalAlpha = 0.18;
-  for (let i = 0; i < 60; i++) {
+  for (let i = 0; i < 35; i++) {
     const x = Math.random() * W;
     const y = Math.random() * H;
-    const r = 20 + Math.random() * 80;
+    const r = 10 + Math.random() * 40;
     const g = ctx.createRadialGradient(x, y, 0, x, y, r);
     g.addColorStop(0, "rgba(120,120,120,0.5)");
     g.addColorStop(1, "rgba(120,120,120,0)");
@@ -446,31 +456,316 @@ function makeColorMap(style: ModeStyle) {
   return t;
 }
 
-function makeMaterial(mode: BarMode) {
+function makeCoinFaceBump(style: ModeStyle) {
+  const c = document.createElement("canvas");
+  c.width = 512;
+  c.height = 512;
+  const ctx = c.getContext("2d")!;
+  ctx.fillStyle = "#808080";
+  ctx.fillRect(0, 0, 512, 512);
+  ctx.strokeStyle = "#b0b0b0";
+  ctx.lineWidth = 11;
+  ctx.beginPath();
+  ctx.arc(256, 256, 235, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.strokeStyle = "#5a5a5a";
+  ctx.lineWidth = 4;
+  ctx.beginPath();
+  ctx.arc(256, 256, 210, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.fillStyle = "#2a2a2a";
+  ctx.beginPath();
+  const cx = 256;
+  const cy = 260;
+  const R = 100;
+  const r = 41;
+  for (let i = 0; i < 10; i++) {
+    const ang = -Math.PI / 2 + (i * Math.PI) / 5;
+    const rr = i % 2 === 0 ? R : r;
+    const x = cx + Math.cos(ang) * rr;
+    const y = cy + Math.sin(ang) * rr;
+    if (i === 0) ctx.moveTo(x, y);
+    else ctx.lineTo(x, y);
+  }
+  ctx.closePath();
+  ctx.fill();
+  ctx.fillStyle = "#3a3a3a";
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.font = 'bold 32px "Helvetica Neue", Arial, sans-serif';
+  ctx.fillText(style.coinFaceLabel, 256, 65);
+  ctx.font = '600 25px "Helvetica Neue", Arial, sans-serif';
+  ctx.fillText(style.coinFaceSubLabel, 256, 450);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.NoColorSpace;
+  t.anisotropy = 16;
+  return t;
+}
+
+function buildCoinGeometry() {
+  const radius = 0.42;
+  const height = 0.075;
+  const ridges = 60;
+  const ridgeDepth = 0.009;
+  const radialSeg = ridges * 3;
+  const g = new THREE.CylinderGeometry(radius, radius, height, radialSeg, 1, false);
+  const pos = g.attributes.position;
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i);
+    const z = pos.getZ(i);
+    const r = Math.hypot(x, z);
+    if (r < 0.05) continue;
+    const theta = Math.atan2(z, x);
+    const ripple = (Math.cos(theta * ridges) + 1) * 0.5;
+    const newR = r + ripple * ridgeDepth;
+    pos.setX(i, Math.cos(theta) * newR);
+    pos.setZ(i, Math.sin(theta) * newR);
+  }
+  pos.needsUpdate = true;
+  g.computeVertexNormals();
+  return g;
+}
+
+interface TableauItem {
+  type: "coin" | "ring";
+  pos: [number, number, number];
+  rot: [number, number, number];
+  scale: number;
+}
+
+function buildTableau(): TableauItem[] {
+  function stack(
+    cx: number,
+    cz: number,
+    count: number,
+    opts: { baseY?: number; dh?: number; jitter?: number; tilt?: number } = {}
+  ): TableauItem[] {
+    const baseY = opts.baseY ?? -1.56;
+    const dh = opts.dh ?? 0.072;
+    const jitter = opts.jitter ?? 0.03;
+    const tilt = opts.tilt ?? 0.04;
+    const list: TableauItem[] = [];
+    for (let i = 0; i < count; i++) {
+      list.push({
+        type: "coin",
+        pos: [
+          cx + (Math.random() - 0.5) * jitter * 2,
+          baseY + i * dh,
+          cz + (Math.random() - 0.5) * jitter * 2
+        ],
+        rot: [
+          (Math.random() - 0.5) * tilt * 2,
+          Math.random() * Math.PI * 2,
+          (Math.random() - 0.5) * tilt * 2
+        ],
+        scale: 0.94 + Math.random() * 0.12
+      });
+    }
+    return list;
+  }
+  return [
+    ...stack(1.15, 0.65, 6),
+    ...stack(-1.1, 0.6, 5),
+    ...stack(1.1, -0.7, 7),
+    ...stack(-1.2, -0.6, 5),
+    ...stack(0.0, 1.35, 4, { tilt: 0.06 }),
+    { type: "coin", pos: [1.85, -1.55, 0.1], rot: [0.05, 0.3, 0.1], scale: 1.0 },
+    { type: "coin", pos: [1.95, -1.48, -0.1], rot: [0.55, 1.0, -0.35], scale: 0.95 },
+    { type: "coin", pos: [-1.85, -1.55, -0.15], rot: [-0.05, -0.5, 0.05], scale: 1.02 },
+    { type: "coin", pos: [-1.95, -1.48, 0.1], rot: [0.45, -1.3, 0.3], scale: 0.96 },
+    { type: "coin", pos: [0.95, -1.32, -0.95], rot: [0.85, 0.4, -0.1], scale: 0.96 },
+    { type: "coin", pos: [-0.95, -1.32, 0.95], rot: [-0.85, -0.4, 0.1], scale: 0.96 },
+    { type: "ring", pos: [-0.55, -1.54, 1.4], rot: [0.0, 0.0, 0.0], scale: 1.15 },
+    { type: "ring", pos: [1.65, -1.5, -0.1], rot: [0.15, 0.5, -0.05], scale: 1.0 },
+    { type: "ring", pos: [-1.65, -1.48, 0.1], rot: [-0.05, -0.3, 0.05], scale: 0.95 },
+    { type: "ring", pos: [0.5, -1.5, -1.45], rot: [0.0, 1.0, 0.0], scale: 0.9 }
+  ];
+}
+
+function makeChain(
+  curvePoints: [number, number, number][],
+  material: THREE.Material,
+  opts: { linkRadius?: number; tubeRadius?: number; linkCount?: number; closed?: boolean } = {}
+) {
+  const linkR = opts.linkRadius ?? 0.085;
+  const tubeR = opts.tubeRadius ?? 0.022;
+  const linkN = opts.linkCount ?? 110;
+  const closed = opts.closed ?? true;
+
+  const curve = new THREE.CatmullRomCurve3(
+    curvePoints.map((p) => new THREE.Vector3(p[0], p[1], p[2])),
+    closed,
+    "catmullrom",
+    0.5
+  );
+
+  const linkGeo = new THREE.TorusGeometry(linkR, tubeR, 8, 18);
+  const mesh = new THREE.InstancedMesh(linkGeo, material, linkN);
+  const dummy = new THREE.Object3D();
+  const worldY = new THREE.Vector3(0, 1, 0);
+  const v0 = new THREE.Vector3();
+  const v1 = new THREE.Vector3();
+  const z0 = new THREE.Vector3(0, 0, 1);
+
+  for (let i = 0; i < linkN; i++) {
+    const t = closed ? i / linkN : i / Math.max(1, linkN - 1);
+    const pos = curve.getPointAt(t);
+    const tangent = curve.getTangentAt(t).normalize();
+    v0.crossVectors(tangent, worldY);
+    if (v0.lengthSq() < 1e-4) v0.set(1, 0, 0);
+    else v0.normalize();
+    v1.crossVectors(tangent, v0).normalize();
+    const linkAxis = i % 2 === 0 ? v0 : v1;
+    dummy.position.copy(pos);
+    dummy.quaternion.setFromUnitVectors(z0, linkAxis);
+    dummy.updateMatrix();
+    mesh.setMatrixAt(i, dummy.matrix);
+  }
+  mesh.instanceMatrix.needsUpdate = true;
+  mesh.frustumCulled = false;
+  return { mesh, linkGeo };
+}
+
+interface BuiltScene {
+  barPivot: THREE.Group;
+  tilt: THREE.Group;
+  disposables: { dispose: () => void }[];
+}
+
+function buildScene(mode: BarMode): BuiltScene {
   const style = STYLES[mode];
-  return new THREE.MeshPhysicalMaterial({
-    color: new THREE.Color(style.baseColor),
+  const disposables: { dispose: () => void }[] = [];
+
+  // ---- bar ----
+  const barGeo = buildBar();
+  disposables.push(barGeo);
+  const stampTex = makeStampBump(style);
+  const roughTex = makeRough(style);
+  const colorTex = makeColorMap(style);
+  disposables.push(stampTex, roughTex, colorTex);
+  const barMat = new THREE.MeshPhysicalMaterial({
+    color: new THREE.Color(style.barColor),
     metalness: 1.0,
-    roughness: 0.32,
+    roughness: 0.35,
     envMapIntensity: style.envIntensity,
     clearcoat: 0.3,
     clearcoatRoughness: 0.18,
     reflectivity: 1.0,
     side: THREE.DoubleSide,
-    map: makeColorMap(style),
-    roughnessMap: makeRough(style),
-    bumpMap: makeStampBump(style),
+    map: colorTex,
+    roughnessMap: roughTex,
+    bumpMap: stampTex,
     bumpScale: 1.2
   });
+  disposables.push(barMat);
+  const bar = new THREE.Mesh(barGeo, barMat);
+
+  const barPivot = new THREE.Group();
+  bar.rotation.z = Math.PI / 2;
+  bar.position.y = -0.41;
+  const tilt = new THREE.Group();
+  tilt.rotation.x = 0.15;
+  tilt.rotation.z = -0.05;
+  tilt.position.y = 0.55;
+  barPivot.add(bar);
+
+  // ---- coins + rings ----
+  const coinMat = new THREE.MeshPhysicalMaterial({
+    color: new THREE.Color(style.coinColor),
+    metalness: 1.0,
+    roughness: 0.26,
+    envMapIntensity: style.envIntensity + 0.3,
+    clearcoat: 0.35,
+    clearcoatRoughness: 0.14,
+    reflectivity: 1.0
+  });
+  disposables.push(coinMat);
+  const coinFaceTex = makeCoinFaceBump(style);
+  disposables.push(coinFaceTex);
+  const coinFaceMat = coinMat.clone();
+  coinFaceMat.bumpMap = coinFaceTex;
+  coinFaceMat.bumpScale = 0.5;
+  disposables.push(coinFaceMat);
+
+  const sharedCoinGeo = buildCoinGeometry();
+  disposables.push(sharedCoinGeo);
+  const ringGeo = new THREE.TorusGeometry(0.5, 0.075, 16, 48);
+  ringGeo.rotateX(Math.PI / 2);
+  disposables.push(ringGeo);
+
+  for (const it of buildTableau()) {
+    let mesh: THREE.Mesh;
+    if (it.type === "coin") {
+      mesh = new THREE.Mesh(sharedCoinGeo, [coinMat, coinFaceMat, coinFaceMat]);
+    } else {
+      mesh = new THREE.Mesh(ringGeo, coinMat);
+    }
+    mesh.position.set(it.pos[0], it.pos[1], it.pos[2]);
+    mesh.rotation.set(it.rot[0], it.rot[1], it.rot[2]);
+    mesh.scale.setScalar(it.scale);
+    barPivot.add(mesh);
+  }
+
+  // ---- chains ----
+  const chainMat = new THREE.MeshPhysicalMaterial({
+    color: new THREE.Color(style.chainColor),
+    metalness: 1.0,
+    roughness: 0.22,
+    envMapIntensity: style.envIntensity + 0.4,
+    clearcoat: 0.3,
+    clearcoatRoughness: 0.1,
+    reflectivity: 1.0
+  });
+  disposables.push(chainMat);
+
+  const chainCurvePoints: [number, number, number][] = [
+    [-2.05, -1.42, 0.45],
+    [-1.2, -1.3, 1.3],
+    [-0.1, -1.2, 1.65],
+    [1.1, -1.28, 1.4],
+    [1.9, -1.38, 0.7],
+    [2.2, -1.46, 0.0],
+    [2.0, -1.5, -0.75],
+    [1.3, -1.5, -1.4],
+    [0.1, -1.52, -1.65],
+    [-1.1, -1.5, -1.4],
+    [-1.85, -1.45, -0.7],
+    [-2.2, -1.4, 0.0]
+  ];
+  const chain1 = makeChain(chainCurvePoints, chainMat, { linkCount: 78, linkRadius: 0.085, tubeRadius: 0.022 });
+  disposables.push(chain1.linkGeo);
+  barPivot.add(chain1.mesh);
+
+  const chainCurve2: [number, number, number][] = [
+    [-1.6, -1.4, 0.95],
+    [-0.8, -1.3, 1.3],
+    [0.1, -1.2, 1.5],
+    [1.0, -1.3, 1.25],
+    [1.7, -1.4, 0.85]
+  ];
+  const chain2 = makeChain(chainCurve2, chainMat, {
+    linkCount: 32,
+    linkRadius: 0.08,
+    tubeRadius: 0.02,
+    closed: false
+  });
+  disposables.push(chain2.linkGeo);
+  barPivot.add(chain2.mesh);
+
+  tilt.add(barPivot);
+  return { barPivot, tilt, disposables };
 }
 
 export default function PreciousBar({ mode, onToggle }: Props) {
   const mountRef = useRef<HTMLDivElement>(null);
-  const meshRef = useRef<THREE.Mesh | null>(null);
+  const sceneRef = useRef<THREE.Scene | null>(null);
+  const builtRef = useRef<BuiltScene | null>(null);
+  const lightsRef = useRef<{ rim: THREE.SpotLight; rect1: THREE.RectAreaLight; rect2: THREE.RectAreaLight; ambient: THREE.AmbientLight } | null>(null);
 
   useEffect(() => {
     if (!mountRef.current) return;
     const container = mountRef.current;
+    const style = STYLES[mode];
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, premultipliedAlpha: false });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -484,8 +779,9 @@ export default function PreciousBar({ mode, onToggle }: Props) {
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(32, w / h, 0.1, 200);
-    camera.position.set(0, 0.4, 6.2);
+    sceneRef.current = scene;
+    const camera = new THREE.PerspectiveCamera(36, w / h, 0.1, 200);
+    camera.position.set(0, 1.9, 7.6);
 
     const pmrem = new THREE.PMREMGenerator(renderer);
     pmrem.compileEquirectangularShader();
@@ -498,33 +794,25 @@ export default function PreciousBar({ mode, onToggle }: Props) {
     const fill = new THREE.DirectionalLight(0xbfd4ff, 0.3);
     fill.position.set(5, 3, 2);
     scene.add(fill);
-    const rim = new THREE.SpotLight(0xffc978, 1.5, 20, Math.PI / 6, 0.5, 1.2);
+    const rim = new THREE.SpotLight(style.rim, 1.5, 20, Math.PI / 6, 0.5, 1.2);
     rim.position.set(2, 4, -5);
     scene.add(rim);
     scene.add(rim.target);
-    const rectLight1 = new THREE.RectAreaLight(0xfff4d6, 4, 6, 2);
+    const rectLight1 = new THREE.RectAreaLight(style.warmGlow, 4, 6, 2);
     rectLight1.position.set(-3, 5, 2);
     rectLight1.lookAt(0, 0, 0);
     scene.add(rectLight1);
-    const rectLight2 = new THREE.RectAreaLight(0xcbe0ff, 2, 5, 2);
+    const rectLight2 = new THREE.RectAreaLight(style.coolGlow, 2, 5, 2);
     rectLight2.position.set(3, 3, 3);
     rectLight2.lookAt(0, 0, 0);
     scene.add(rectLight2);
-    scene.add(new THREE.AmbientLight(0x443322, 0.15));
+    const ambient = new THREE.AmbientLight(style.ambient, 0.15);
+    scene.add(ambient);
+    lightsRef.current = { rim, rect1: rectLight1, rect2: rectLight2, ambient };
 
-    const barGeo = buildBar();
-    const material = makeMaterial(mode);
-    const bar = new THREE.Mesh(barGeo, material);
-    meshRef.current = bar;
-
-    const barPivot = new THREE.Group();
-    bar.rotation.z = Math.PI / 2;
-    const tilt = new THREE.Group();
-    tilt.rotation.x = 0.22;
-    tilt.rotation.z = -0.08;
-    barPivot.add(bar);
-    tilt.add(barPivot);
-    scene.add(tilt);
+    const built = buildScene(mode);
+    builtRef.current = built;
+    scene.add(built.tilt);
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
@@ -584,8 +872,9 @@ export default function PreciousBar({ mode, onToggle }: Props) {
       raf = requestAnimationFrame(tick);
       const dt = clock.getDelta();
       if (!autoRotate && performance.now() - lastInteract > 2000) autoRotate = true;
-      if (autoRotate) barPivot.rotation.y += dt * 0.6;
-      camera.position.y = 0.4 + Math.sin(clock.elapsedTime * 0.25) * 0.06;
+      const pivot = builtRef.current?.barPivot;
+      if (autoRotate && pivot) pivot.rotation.y += dt * 0.6;
+      camera.position.y = 1.9 + Math.sin(clock.elapsedTime * 0.25) * 0.06;
       controls.update();
       composer.render();
     };
@@ -598,22 +887,34 @@ export default function PreciousBar({ mode, onToggle }: Props) {
       dom.removeEventListener("pointermove", onMove);
       dom.removeEventListener("pointerup", onUp);
       controls.dispose();
-      barGeo.dispose();
-      material.dispose();
+      builtRef.current?.disposables.forEach((d) => d.dispose());
+      pmrem.dispose();
       renderer.dispose();
       if (dom.parentNode === container) container.removeChild(dom);
+      builtRef.current = null;
+      sceneRef.current = null;
+      lightsRef.current = null;
     };
   }, []);
 
   useEffect(() => {
-    const bar = meshRef.current;
-    if (!bar) return;
-    const oldMat = bar.material as THREE.MeshPhysicalMaterial;
-    bar.material = makeMaterial(mode);
-    oldMat.map?.dispose();
-    oldMat.roughnessMap?.dispose();
-    oldMat.bumpMap?.dispose();
-    oldMat.dispose();
+    const scene = sceneRef.current;
+    const built = builtRef.current;
+    const lights = lightsRef.current;
+    if (!scene || !built || !lights) return;
+
+    scene.remove(built.tilt);
+    built.disposables.forEach((d) => d.dispose());
+
+    const next = buildScene(mode);
+    builtRef.current = next;
+    scene.add(next.tilt);
+
+    const style = STYLES[mode];
+    lights.rim.color.setHex(style.rim);
+    lights.rect1.color.setHex(style.warmGlow);
+    lights.rect2.color.setHex(style.coolGlow);
+    lights.ambient.color.setHex(style.ambient);
   }, [mode]);
 
   return <div ref={mountRef} className="precious-bar-stage" />;

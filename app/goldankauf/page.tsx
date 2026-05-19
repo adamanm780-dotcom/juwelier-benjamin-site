@@ -1,10 +1,15 @@
 "use client";
 
 import { useState } from "react";
+import dynamic from "next/dynamic";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import Reveal from "../Reveal";
-import PreciousBar from "../components/PreciousBar";
+
+const PreciousBar = dynamic(() => import("../components/PreciousBar"), {
+  ssr: false,
+  loading: () => <div className="precious-bar-stage" aria-hidden />
+});
 
 const goldCategories = [
   "Gold (333 – 999 Legierungen)",
@@ -108,7 +113,7 @@ export default function GoldankaufPage() {
             <i>Termin.</i>
           </h2>
           <p className="body-text">
-            Juwelier Benjamin Altstadt — Langgasse 26, 65183 Wiesbaden.
+            Juwelier Benjamin — Langgasse 26, 65183 Wiesbaden.
           </p>
           <div className="cta-row">
             <a href="/kontakt">
