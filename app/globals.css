@@ -1068,6 +1068,44 @@ i { color: var(--gold-soft); font-style: italic; font-weight: 400; }
   align-items: center;
 }
 
+.subpage-hero-lay {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  place-items: center;
+  text-align: center;
+  min-height: clamp(560px, 78vh, 880px);
+}
+.subpage-hero-lay .hero-lay-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 62%;
+  z-index: -1;
+  opacity: 0.85;
+  pointer-events: none;
+  user-select: none;
+}
+.subpage-hero-lay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(80% 60% at 50% 80%, rgba(0,0,0,0) 0%, rgba(0,0,0,0.45) 100%),
+    linear-gradient(180deg, rgba(0,0,0,0.55) 0%, rgba(0,0,0,0.15) 35%, rgba(0,0,0,0.55) 100%);
+  pointer-events: none;
+}
+.subpage-hero-lay .hero-lay-copy {
+  position: relative;
+  max-width: 780px;
+}
+.subpage-hero-lay .hero-lay-copy .rule {
+  margin-inline: auto;
+}
+
 .bar-stage-wrap {
   position: relative;
   width: 100%;
