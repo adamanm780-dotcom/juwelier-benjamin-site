@@ -1,7 +1,7 @@
 import Reveal from "./Reveal";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
-import OreoScrollAnimation from "./components/OreoScrollAnimation";
+import HomeHero from "./components/HomeHero";
 
 const collections = [
   { title: "RINGE", image: "/assets/ref-card-necklace.png" },
@@ -23,43 +23,7 @@ export default function Home() {
         <span />
       </aside>
 
-      <div className="hero-scroll-wrap">
-        <section className="hero section">
-          <OreoScrollAnimation />
-
-          <div className="hero-copy copy" data-reveal>
-            <p className="eyebrow">FAMILIENGEFÜHRT SEIT 1965</p>
-            <h1>Meisterhafte<br /><i>Juwelierkunst</i><br />mit Tradition.</h1>
-            <span className="rule" />
-            <p className="body-text">
-              Im Herzen von Wiesbaden — für Schmuck, Uhren, Trauringe,
-              Sonderanfertigungen und diskreten Goldankauf auf höchstem Niveau.
-            </p>
-            <a className="link-line" href="/shop">KOLLEKTIONEN ENTDECKEN</a>
-          </div>
-
-          <div className="hero-visual" aria-hidden="true" />
-
-          <div className="hero-side">
-            <div className="hero-index">
-              <strong>01</strong>
-              <span>02</span>
-              <span>03</span>
-              <span>04</span>
-              <span>05</span>
-              <span>06</span>
-            </div>
-
-            <div className="hero-info">
-              <b>SEIT 1965</b>
-              <p>Goldschmiedetradition<br />in Wiesbaden,<br />eigene Werkstatt.</p>
-              <a href="/goldankauf"><button className="circle-btn" aria-label="Mehr anzeigen">+</button></a>
-            </div>
-          </div>
-
-          <div className="hero-arrow">⌄</div>
-        </section>
-      </div>
+      <HomeHero />
 
       <section className="atelier section">
         <div className="atelier-copy copy" data-reveal>

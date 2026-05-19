@@ -13,7 +13,7 @@ const LAYER_PARALLAX = {
   frames: { x: 110, y: 48 }
 };
 
-export default function GoldankaufHero() {
+export default function HomeHero() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const bgRef = useRef<HTMLDivElement>(null);
   const lay2Ref = useRef<HTMLDivElement>(null);
@@ -107,7 +107,7 @@ export default function GoldankaufHero() {
   return (
     <section
       ref={sectionRef}
-      className="goldankauf-hero section"
+      className="home-hero section"
       onMouseMove={onMouseMove}
       onMouseLeave={onMouseLeave}
     >
@@ -134,17 +134,20 @@ export default function GoldankaufHero() {
       </div>
 
       <div className="gh-copy" data-reveal>
-        <p className="eyebrow">PERSÖNLICH. DISKRET. FAIR.</p>
+        <p className="eyebrow">FAMILIENGEFÜHRT SEIT 1965</p>
         <h1>
-          Goldankauf
+          Meisterhafte
           <br />
-          zum <i>Marktpreis.</i>
+          <i>Juwelierkunst</i>
+          <br />
+          mit Tradition.
         </h1>
         <span className="rule" />
         <p className="body-text">
-          Wir kaufen Gold, Silber, Münzen und Luxusuhren — persönlich, diskret
-          und zum tagesaktuellen Marktpreis.
+          Im Herzen von Wiesbaden — für Schmuck, Uhren, Trauringe,
+          Sonderanfertigungen und diskreten Goldankauf auf höchstem Niveau.
         </p>
+        <a className="link-line" href="/shop">KOLLEKTIONEN ENTDECKEN</a>
       </div>
     </section>
   );

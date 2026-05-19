@@ -1068,76 +1068,76 @@ i { color: var(--gold-soft); font-style: italic; font-weight: 400; }
   align-items: center;
 }
 
-.goldankauf-hero {
+.home-hero {
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  min-height: clamp(640px, 92vh, 1020px);
-  padding-top: clamp(140px, 16vh, 220px);
+  min-height: clamp(760px, 104vh, 1180px);
+  padding-top: clamp(120px, 14vh, 200px);
   padding-bottom: clamp(80px, 10vh, 160px);
   display: grid;
-  align-items: end;
+  align-items: start;
   background: #000;
 }
-.goldankauf-hero .gh-layer {
+.home-hero .gh-layer {
   position: absolute;
   pointer-events: none;
   will-change: transform;
   --tx: 0px;
   --ty: 0px;
 }
-.goldankauf-hero .gh-layer img {
+.home-hero .gh-layer img {
   display: block;
   user-select: none;
   -webkit-user-drag: none;
 }
-.goldankauf-hero .gh-layer-bg {
+.home-hero .gh-layer-bg {
   inset: -6% -5%;
   transform: translate3d(var(--tx), var(--ty), 0);
   z-index: 1;
 }
-.goldankauf-hero .gh-layer-bg img {
+.home-hero .gh-layer-bg img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: center 62%;
   opacity: 0.9;
 }
-.goldankauf-hero .gh-layer-lay2 {
+.home-hero .gh-layer-lay2 {
   top: 6%;
   left: 50%;
   width: clamp(320px, 38vw, 560px);
   transform: translate3d(calc(-50% + var(--tx)), var(--ty), 0);
   z-index: 2;
 }
-.goldankauf-hero .gh-layer-lay2 img {
+.home-hero .gh-layer-lay2 img {
   width: 100%;
   height: auto;
 }
-.goldankauf-hero .gh-layer-rocks {
+.home-hero .gh-layer-rocks {
   top: -4%;
   left: -8%;
   right: -8%;
   transform: translate3d(var(--tx), var(--ty), 0);
   z-index: 3;
 }
-.goldankauf-hero .gh-layer-rocks img {
+.home-hero .gh-layer-rocks img {
   width: 100%;
   height: auto;
 }
-.goldankauf-hero .gh-layer-frames {
-  top: 16%;
+.home-hero .gh-layer-frames {
+  top: 42%;
   left: 50%;
-  width: clamp(280px, 32vw, 480px);
+  width: clamp(440px, 52vw, 780px);
   transform: translate3d(calc(-50% + var(--tx)), var(--ty), 0);
   z-index: 4;
 }
-.goldankauf-hero .gh-layer-frames img {
+.home-hero .gh-layer-frames img {
   width: 100%;
   height: auto;
   filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.55));
 }
-.goldankauf-hero::after {
+.home-hero::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -1145,7 +1145,7 @@ i { color: var(--gold-soft); font-style: italic; font-weight: 400; }
   background: linear-gradient(180deg, rgba(0, 0, 0, 0) 55%, rgba(0, 0, 0, 0.7) 100%);
   pointer-events: none;
 }
-.goldankauf-hero .gh-copy {
+.home-hero .gh-copy {
   position: relative;
   z-index: 10;
   max-width: 760px;
@@ -1153,26 +1153,32 @@ i { color: var(--gold-soft); font-style: italic; font-weight: 400; }
   text-align: center;
   pointer-events: none;
 }
-.goldankauf-hero .gh-copy .eyebrow {
+.home-hero .gh-copy .eyebrow {
   color: rgba(255, 230, 190, 0.78);
 }
-.goldankauf-hero .gh-copy h1 {
+.home-hero .gh-copy h1 {
   font-size: clamp(48px, 6vw, 92px);
   font-family: var(--font-serif), Georgia, serif;
   font-weight: 300;
   line-height: 1.05;
   margin: 14px 0 0;
 }
-.goldankauf-hero .gh-copy .rule {
+.home-hero .gh-copy .rule {
   display: block;
   width: 80px;
   height: 1px;
   background: var(--gold-soft, rgba(200, 165, 110, 0.6));
   margin: 22px auto 18px;
 }
+.home-hero .gh-copy .link-line {
+  pointer-events: auto;
+  display: inline-block;
+  margin-top: 22px;
+}
 @media (max-width: 720px) {
-  .goldankauf-hero .gh-layer-frames { width: clamp(240px, 60vw, 360px); top: 22%; }
-  .goldankauf-hero .gh-layer-lay2 { width: clamp(280px, 70vw, 480px); }
+  .home-hero .gh-layer-frames { width: clamp(320px, 82vw, 540px); top: 50%; }
+  .home-hero .gh-layer-lay2 { width: clamp(280px, 70vw, 480px); }
+  .home-hero { min-height: clamp(720px, 108vh, 980px); }
 }
 
 .subpage-hero-lay {

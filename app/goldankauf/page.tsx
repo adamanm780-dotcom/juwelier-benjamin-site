@@ -1,7 +1,6 @@
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import Reveal from "../Reveal";
-import GoldankaufHero from "../components/GoldankaufHero";
 
 const goldCategories = [
   "Gold (333 – 999 Legierungen)",
@@ -19,7 +18,21 @@ export default function GoldankaufPage() {
       <Reveal />
       <Header />
 
-      <GoldankaufHero />
+      <section className="subpage-hero section">
+        <div className="copy" data-reveal>
+          <p className="eyebrow">PERSÖNLICH. DISKRET. FAIR.</p>
+          <h1>
+            Goldankauf
+            <br />
+            zum <i>Marktpreis.</i>
+          </h1>
+          <span className="rule" />
+          <p className="body-text">
+            Wir kaufen Gold, Silber, Münzen und Luxusuhren — persönlich, diskret
+            und zum tagesaktuellen Marktpreis.
+          </p>
+        </div>
+      </section>
 
       <section className="content-section section">
         <div className="content-block" data-reveal>
