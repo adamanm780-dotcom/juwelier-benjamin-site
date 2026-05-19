@@ -77,15 +77,30 @@ export default function GoldankaufPage() {
           </p>
         </div>
 
-        <div className="content-block" data-reveal>
+        <div className={`content-block altgold-block${isSilver ? "" : " has-figure"}`} data-reveal>
           <p className="eyebrow">WAS WIR ANKAUFEN</p>
-          <ul className="cat-list">
-            {goldCategories.map((c) => (
-              <li key={c}>
-                <span>{c}</span>
-              </li>
-            ))}
-          </ul>
+          <div className="altgold-figure-row">
+            {!isSilver && (
+              <figure className="altgold-figure">
+                <img
+                  src="/assets/altgold.webp"
+                  alt="Altgold-Konvolut — Ketten, Münzen, Anhänger und Ringe, wie wir sie täglich ankaufen"
+                  width={1448}
+                  height={1086}
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption>Altgold-Konvolut · Ankaufstand 2026</figcaption>
+              </figure>
+            )}
+            <ul className="cat-list">
+              {goldCategories.map((c) => (
+                <li key={c}>
+                  <span>{c}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
 
         <div className="three-up" data-reveal>
