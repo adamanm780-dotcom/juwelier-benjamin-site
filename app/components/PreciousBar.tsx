@@ -664,9 +664,9 @@ function buildScene(mode: BarMode): BuiltScene {
   bar.rotation.z = Math.PI / 2;
   bar.position.y = -0.41;
   const tilt = new THREE.Group();
-  tilt.rotation.x = 0.15;
+  tilt.rotation.x = 0.08;
   tilt.rotation.z = -0.05;
-  tilt.position.y = 0.55;
+  tilt.position.y = 1.05;
   barPivot.add(bar);
 
   // ---- coins + rings ----
@@ -781,7 +781,7 @@ export default function PreciousBar({ mode, onToggle }: Props) {
     const scene = new THREE.Scene();
     sceneRef.current = scene;
     const camera = new THREE.PerspectiveCamera(36, w / h, 0.1, 200);
-    camera.position.set(0, 1.9, 7.6);
+    camera.position.set(0, 2.0, 8.4);
 
     const pmrem = new THREE.PMREMGenerator(renderer);
     pmrem.compileEquirectangularShader();
@@ -815,6 +815,7 @@ export default function PreciousBar({ mode, onToggle }: Props) {
     scene.add(built.tilt);
 
     const controls = new OrbitControls(camera, renderer.domElement);
+    controls.target.set(0, 0.55, 0);
     controls.enableDamping = true;
     controls.dampingFactor = 0.08;
     controls.minDistance = 3;
@@ -874,7 +875,7 @@ export default function PreciousBar({ mode, onToggle }: Props) {
       if (!autoRotate && performance.now() - lastInteract > 2000) autoRotate = true;
       const pivot = builtRef.current?.barPivot;
       if (autoRotate && pivot) pivot.rotation.y += dt * 0.6;
-      camera.position.y = 1.9 + Math.sin(clock.elapsedTime * 0.25) * 0.06;
+      camera.position.y = 2.0 + Math.sin(clock.elapsedTime * 0.25) * 0.06;
       controls.update();
       composer.render();
     };

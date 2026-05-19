@@ -1071,7 +1071,7 @@ i { color: var(--gold-soft); font-style: italic; font-weight: 400; }
 .bar-stage-wrap {
   position: relative;
   width: 100%;
-  height: clamp(420px, 60vh, 640px);
+  height: clamp(460px, 66vh, 720px);
   display: grid;
   place-items: center;
 }
