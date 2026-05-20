@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Inter } from "next/font/google";
+import { Bodoni_Moda, Inter } from "next/font/google";
 import "./globals.css";
 
-const serif = Cormorant_Garamond({
+const serif = Bodoni_Moda({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700", "800", "900"],
   style: ["normal", "italic"],
   display: "swap",
   variable: "--font-serif"
@@ -18,8 +18,8 @@ const sans = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Maison Lumière",
-  description: "Ultra premium jewelry website inspired by a luxury editorial layout."
+  title: "Juwelier Benjamin – Wiesbaden",
+  description: "Familiengeführter Juwelier im Herzen von Wiesbaden seit 1995. Schmuck, Trauringe, Sonderanfertigungen, Goldankauf."
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

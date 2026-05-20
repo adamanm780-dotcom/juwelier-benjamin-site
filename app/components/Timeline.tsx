@@ -4,12 +4,6 @@ import { useEffect, useRef } from "react";
 
 const milestones = [
   {
-    year: "1965",
-    title: "Familientradition.",
-    body:
-      "Die Familie Benjamin ist seit 1965 im Gold- und Silberhandwerk tätig — der Grundstein einer Leidenschaft, die über Generationen wächst."
-  },
-  {
     year: "1995",
     title: "Ankunft in Wiesbaden.",
     body:
@@ -31,13 +25,13 @@ const milestones = [
     year: "2013",
     title: "Langgasse 26.",
     body:
-      "Martin Benjamin eröffnet im Mai den heutigen Standort in der Langgasse 26 — mitten im Herzen der Wiesbadener Altstadt."
+      "Martin Benjamin eröffnet im Mai den heutigen Standort in der Langgasse 26 — mitten im Herzen von Wiesbaden."
   },
   {
     year: "Heute",
     title: "Drei Generationen.",
     body:
-      "Familiengeführt mit eigener Werkstatt und persönlicher Beratung — Tradition, Handwerk und Vertrauen seit 1965."
+      "Familiengeführt mit eigener Werkstatt und persönlicher Beratung — Tradition, Handwerk und Vertrauen seit 1995."
   },
   {
     year: "2026",

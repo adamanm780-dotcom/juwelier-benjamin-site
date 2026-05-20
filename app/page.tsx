@@ -47,7 +47,7 @@ export default function Home() {
           <img className="craft-photo" src="/assets/atelier.png" alt="Goldschmied im Atelier" />
           <div className="atelier-badge">
             <span>JUWELIER BENJAMIN</span>
-            <b>SEIT<br />1965</b>
+            <b>SEIT<br />1995</b>
             <span>WIESBADEN</span>
           </div>
         </div>
@@ -91,7 +91,7 @@ export default function Home() {
         <div className="movement-features" data-reveal>
           <div><span>◐</span><div><b>PERSÖNLICHE BEWERTUNG</b><small>statt Pauschale.</small></div></div>
           <div><span>✦</span><div><b>TAGESAKTUELLER PREIS</b><small>fair und transparent.</small></div></div>
-          <div><span>✺</span><div><b>DISKRET & VERTRAUENSWÜRDIG</b><small>seit 1965.</small></div></div>
+          <div><span>✺</span><div><b>DISKRET & VERTRAUENSWÜRDIG</b><small>seit 1995.</small></div></div>
         </div>
       </section>
 
@@ -147,7 +147,7 @@ export default function Home() {
             <div className="salon-text" style={{ padding: "32px 24px" }}>
               <h3>UNSER VERSPRECHEN</h3>
               <p>
-                Familiengeführt seit 1965<br />
+                Familiengeführt seit 1995<br />
                 Eigene Werkstatt<br />
                 Persönliche Beratung<br />
                 Diskreter Service

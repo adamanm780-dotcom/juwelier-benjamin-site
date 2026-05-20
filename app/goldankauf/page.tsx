@@ -118,7 +118,7 @@ export default function GoldankaufPage() {
           <div>
             <span>✺</span>
             <b>DISKRET &amp; VERTRAUENSWÜRDIG</b>
-            <small>Familiengeführtes Haus seit 1965.</small>
+            <small>Familiengeführtes Haus seit 1995.</small>
           </div>
         </div>
 

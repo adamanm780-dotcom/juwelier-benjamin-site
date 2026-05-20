@@ -6,11 +6,11 @@ export default function Footer() {
           <span className="star">✦</span>
           <div>
             <strong>JUWELIER BENJAMIN</strong>
-            <em>SEIT 1965</em>
+            <em>SEIT 1995</em>
           </div>
         </div>
         <p className="body-text">
-          Familiengeführtes Juwelierhaus mit Tradition seit 1965. Gold, Silber,
+          Familiengeführtes Juwelierhaus mit Tradition seit 1995. Gold, Silber,
           Juwelen, Trauringe und Uhren — höchste Qualität, persönliche Beratung.
         </p>
         <div className="socials">

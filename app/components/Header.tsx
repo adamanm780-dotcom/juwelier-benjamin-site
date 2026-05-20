@@ -43,7 +43,7 @@ export default function Header() {
         <a className="brand" href="/">
           <span className="star">✦</span>
           <strong>JUWELIER BENJAMIN</strong>
-          <em>SEIT 1965</em>
+          <em>SEIT 1995</em>
         </a>
 
         <nav className="nav nav-right">
@@ -99,7 +99,7 @@ export default function Header() {
           <div className="mobile-menu-footer">
             <span>LANGGASSE 26</span>
             <span>65183 WIESBADEN</span>
-            <span>SEIT 1965</span>
+            <span>SEIT 1995</span>
           </div>
         </div>
       </div>
