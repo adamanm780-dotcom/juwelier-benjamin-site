@@ -1167,7 +1167,7 @@ i { color: var(--gold-soft); font-style: italic; font-weight: 400; }
 .home-hero .gh-anim.is-thumb-left,
 .home-hero .gh-anim.is-thumb-right {
   top: 46vh;
-  width: min(34vh, 28vw, 360px);
+  width: min(40vh, 32vw, 420px);
   z-index: 3;
   opacity: 0.68;
   transform: translate3d(calc(-50% + var(--tx)), var(--ty), 0);
@@ -1337,7 +1337,7 @@ i { color: var(--gold-soft); font-style: italic; font-weight: 400; }
 @media (max-width: 720px) {
   .home-hero .gh-anim.is-active { width: min(56vh, 88vw); top: 36vh; }
   .home-hero .gh-anim.is-thumb-left,
-  .home-hero .gh-anim.is-thumb-right { width: min(28vh, 32vw, 200px); top: 58vh; }
+  .home-hero .gh-anim.is-thumb-right { width: min(32vh, 36vw, 240px); top: 58vh; }
   .home-hero .gh-anim.is-thumb-left { left: 30%; }
   .home-hero .gh-anim.is-thumb-right { left: 70%; }
   .home-hero .gh-layer-lay2 { width: clamp(280px, 70vw, 480px); }
