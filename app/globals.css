@@ -1336,13 +1336,13 @@ i { color: var(--gold-soft); font-style: italic; font-weight: 400; }
   height: clamp(46px, 5.4vw, 78px);
   width: auto;
   margin: clamp(12px, 1.6vh, 22px) auto 0;
-  transform: translateX(-2vw);
+  transform: translateX(-0.5vw);
   filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.55));
   user-select: none;
   -webkit-user-drag: none;
 }
 @media (max-width: 720px) {
-  .home-hero .hauch-emblem { height: clamp(38px, 9vw, 56px); transform: translateX(-3vw); }
+  .home-hero .hauch-emblem { height: clamp(38px, 9vw, 56px); transform: translateX(-1.5vw); }
 }
 @media (max-width: 720px) {
   .home-hero .hauch-lead { white-space: normal; font-size: clamp(48px, 14vw, 96px); }
