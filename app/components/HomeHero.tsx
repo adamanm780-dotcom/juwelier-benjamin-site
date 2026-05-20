@@ -29,7 +29,6 @@ export default function HomeHero() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const bgRef = useRef<HTMLDivElement>(null);
   const lay2Ref = useRef<HTMLDivElement>(null);
-  const rocksRef = useRef<HTMLDivElement>(null);
 
   const layerRefs: Record<AnimKey, React.RefObject<HTMLDivElement | null>> = {
     lay3: useRef<HTMLDivElement | null>(null),
@@ -90,7 +89,6 @@ export default function HomeHero() {
       };
       apply(bgRef.current, LAYER_PARALLAX.bg);
       apply(lay2Ref.current, LAYER_PARALLAX.lay2);
-      apply(rocksRef.current, LAYER_PARALLAX.rocks);
       ANIMS.forEach((anim) => apply(layerRefs[anim].current, LAYER_PARALLAX.frames));
     };
     raf = requestAnimationFrame(tick);
@@ -183,10 +181,6 @@ export default function HomeHero() {
               (e.currentTarget as HTMLImageElement).style.display = "none";
             }}
           />
-        </div>
-
-        <div ref={rocksRef} className="gh-layer gh-layer-rocks" aria-hidden="true">
-          <img src="/assets/lay4.webp" alt="" />
         </div>
 
         {ANIMS.map((anim) => {
