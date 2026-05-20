@@ -1140,7 +1140,7 @@ i { color: var(--gold-soft); font-style: italic; font-weight: 400; }
   height: auto;
 }
 .home-hero .gh-layer-frames {
-  top: 22vh;
+  top: 32vh;
   left: 50%;
   width: min(64vh, 78vw, 760px);
   transform: translate3d(calc(-50% + var(--tx)), var(--ty), 0);
@@ -1220,7 +1220,7 @@ i { color: var(--gold-soft); font-style: italic; font-weight: 400; }
   .home-hero .hauch-lead { white-space: normal; font-size: clamp(48px, 14vw, 96px); }
 }
 @media (max-width: 720px) {
-  .home-hero .gh-layer-frames { width: min(60vh, 88vw); top: 26vh; }
+  .home-hero .gh-layer-frames { width: min(56vh, 88vw); top: 36vh; }
   .home-hero .gh-layer-lay2 { width: clamp(280px, 70vw, 480px); }
 }
 
