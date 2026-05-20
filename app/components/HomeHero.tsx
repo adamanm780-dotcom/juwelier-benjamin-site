@@ -191,6 +191,29 @@ export default function HomeHero() {
             <span className="hauch-tail">mit Tradition</span>
           </h1>
         </div>
+
+        <div className="gh-anim-nav" aria-label="Animation wechseln">
+          <button
+            type="button"
+            className="gh-anim-arrow"
+            aria-label="Vorheriger Ring"
+            onClick={() => switchTo(activeAnim === "lay3" ? "ert" : "lay3")}
+          >
+            <span aria-hidden="true">‹</span>
+          </button>
+          <div className="gh-anim-dots" aria-hidden="true">
+            <span className={activeAnim === "lay3" ? "is-on" : ""} />
+            <span className={activeAnim === "ert" ? "is-on" : ""} />
+          </div>
+          <button
+            type="button"
+            className="gh-anim-arrow"
+            aria-label="Nächster Ring"
+            onClick={() => switchTo(activeAnim === "lay3" ? "ert" : "lay3")}
+          >
+            <span aria-hidden="true">›</span>
+          </button>
+        </div>
       </section>
     </div>
   );

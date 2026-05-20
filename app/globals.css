@@ -1165,14 +1165,14 @@ i { color: var(--gold-soft); font-style: italic; font-weight: 400; }
   cursor: default;
 }
 .home-hero .gh-anim.is-thumb {
-  top: 62vh;
-  left: 84%;
-  width: min(26vh, 22vw, 280px);
+  top: 46vh;
+  left: 74%;
+  width: min(34vh, 28vw, 360px);
   z-index: 3;
-  opacity: 0.5;
+  opacity: 0.68;
   transform: translate3d(calc(-50% + var(--tx)), var(--ty), 0);
   cursor: pointer;
-  filter: brightness(0.6) saturate(0.8);
+  filter: brightness(0.78) saturate(0.88);
 }
 .home-hero .gh-anim.is-thumb:hover,
 .home-hero .gh-anim.is-thumb:focus-visible {
@@ -1197,6 +1197,66 @@ i { color: var(--gold-soft); font-style: italic; font-weight: 400; }
 .home-hero .gh-anim.is-thumb:hover::after,
 .home-hero .gh-anim.is-thumb:focus-visible::after {
   opacity: 1;
+}
+
+.home-hero .gh-anim-nav {
+  position: absolute;
+  bottom: clamp(28px, 5vh, 56px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2vw, 30px);
+  z-index: 12;
+  pointer-events: auto;
+}
+.home-hero .gh-anim-arrow {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1px solid rgba(200, 165, 110, 0.45);
+  background: rgba(0, 0, 0, 0.35);
+  color: var(--gold-soft, rgba(220, 195, 140, 0.9));
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 28px;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: border-color 0.25s ease, background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+.home-hero .gh-anim-arrow:hover,
+.home-hero .gh-anim-arrow:focus-visible {
+  border-color: var(--gold-soft, rgba(220, 195, 140, 0.9));
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  outline: none;
+  transform: scale(1.06);
+}
+.home-hero .gh-anim-arrow span {
+  display: block;
+  transform: translateY(-2px);
+}
+.home-hero .gh-anim-dots {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.home-hero .gh-anim-dots span {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(200, 165, 110, 0.35);
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+.home-hero .gh-anim-dots span.is-on {
+  background: var(--gold-soft, rgba(220, 195, 140, 0.95));
+  transform: scale(1.3);
+}
+@media (max-width: 720px) {
+  .home-hero .gh-anim-arrow { width: 44px; height: 44px; font-size: 24px; }
+  .home-hero .gh-anim-nav { bottom: 18px; }
 }
 .home-hero::after {
   content: "";
@@ -1268,7 +1328,7 @@ i { color: var(--gold-soft); font-style: italic; font-weight: 400; }
 }
 @media (max-width: 720px) {
   .home-hero .gh-anim.is-active { width: min(56vh, 88vw); top: 36vh; }
-  .home-hero .gh-anim.is-thumb { width: min(24vh, 28vw, 180px); top: 76vh; left: 78%; }
+  .home-hero .gh-anim.is-thumb { width: min(30vh, 36vw, 220px); top: 56vh; left: 72%; }
   .home-hero .gh-layer-lay2 { width: clamp(280px, 70vw, 480px); }
 }
 
