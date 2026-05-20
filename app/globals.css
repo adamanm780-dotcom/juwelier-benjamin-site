@@ -1174,8 +1174,8 @@ i { color: var(--gold-soft); font-style: italic; font-weight: 400; }
   cursor: pointer;
   filter: brightness(0.78) saturate(0.88);
 }
-.home-hero .gh-anim.is-thumb-left { left: 26%; }
-.home-hero .gh-anim.is-thumb-right { left: 74%; }
+.home-hero .gh-anim.is-thumb-left { left: 34%; }
+.home-hero .gh-anim.is-thumb-right { left: 66%; }
 
 .home-hero .gh-anim.is-thumb-left:hover,
 .home-hero .gh-anim.is-thumb-left:focus-visible,
@@ -1338,8 +1338,8 @@ i { color: var(--gold-soft); font-style: italic; font-weight: 400; }
   .home-hero .gh-anim.is-active { width: min(56vh, 88vw); top: 36vh; }
   .home-hero .gh-anim.is-thumb-left,
   .home-hero .gh-anim.is-thumb-right { width: min(28vh, 32vw, 200px); top: 58vh; }
-  .home-hero .gh-anim.is-thumb-left { left: 22%; }
-  .home-hero .gh-anim.is-thumb-right { left: 78%; }
+  .home-hero .gh-anim.is-thumb-left { left: 30%; }
+  .home-hero .gh-anim.is-thumb-right { left: 70%; }
   .home-hero .gh-layer-lay2 { width: clamp(280px, 70vw, 480px); }
 }
 
