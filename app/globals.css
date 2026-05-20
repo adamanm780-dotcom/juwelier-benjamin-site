@@ -1350,9 +1350,9 @@ i { color: var(--gold-soft); font-style: italic; font-weight: 400; }
 @media (max-width: 720px) {
   .home-hero .gh-anim.is-active { width: min(50vh, 88vw); top: 44vh; }
   .home-hero .gh-anim.is-thumb-left,
-  .home-hero .gh-anim.is-thumb-right { width: min(32vh, 36vw, 240px); top: 66vh; }
-  .home-hero .gh-anim.is-thumb-left { left: 30%; }
-  .home-hero .gh-anim.is-thumb-right { left: 70%; }
+  .home-hero .gh-anim.is-thumb-right { width: min(26vh, 28vw, 200px); top: 66vh; }
+  .home-hero .gh-anim.is-thumb-left { left: 16%; }
+  .home-hero .gh-anim.is-thumb-right { left: 84%; }
   .home-hero .gh-layer-lay2 { width: clamp(280px, 70vw, 480px); }
 }
 

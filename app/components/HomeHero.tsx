@@ -15,20 +15,11 @@ const ANIM_LABEL: Record<AnimKey, string> = {
   tzu: "Platin-Band Ring Animation"
 };
 
-const LAYER_PARALLAX = {
-  bg: { x: 14, y: 8 },
-  lay2: { x: 36, y: 18 },
-  rocks: { x: 62, y: 28 },
-  frames: { x: 110, y: 48 }
-};
-
 type Order = [AnimKey, AnimKey, AnimKey];
 
 export default function HomeHero() {
   const wrapRef = useRef<HTMLDivElement>(null);
   const sectionRef = useRef<HTMLDivElement>(null);
-  const bgRef = useRef<HTMLDivElement>(null);
-  const lay2Ref = useRef<HTMLDivElement>(null);
 
   const layerRefs: Record<AnimKey, React.RefObject<HTMLDivElement | null>> = {
     lay3: useRef<HTMLDivElement | null>(null),
@@ -49,9 +40,6 @@ export default function HomeHero() {
   }, [order]);
   const center = order[1];
 
-  const targetMouse = useRef({ x: 0, y: 0 });
-  const currentMouse = useRef({ x: 0, y: 0 });
-
   useEffect(() => {
     const imgs: HTMLImageElement[] = [];
     const preload = () => {
@@ -71,28 +59,6 @@ export default function HomeHero() {
     return () => {
       imgs.forEach((i) => (i.src = ""));
     };
-  }, []);
-
-  useEffect(() => {
-    let raf = 0;
-    const tick = () => {
-      raf = requestAnimationFrame(tick);
-      const m = currentMouse.current;
-      const t = targetMouse.current;
-      m.x += (t.x - m.x) * 0.085;
-      m.y += (t.y - m.y) * 0.085;
-
-      const apply = (el: HTMLDivElement | null, f: { x: number; y: number }) => {
-        if (!el) return;
-        el.style.setProperty("--tx", `${m.x * f.x}px`);
-        el.style.setProperty("--ty", `${m.y * f.y}px`);
-      };
-      apply(bgRef.current, LAYER_PARALLAX.bg);
-      apply(lay2Ref.current, LAYER_PARALLAX.lay2);
-      ANIMS.forEach((anim) => apply(layerRefs[anim].current, LAYER_PARALLAX.frames));
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
   }, []);
 
   useEffect(() => {
@@ -120,19 +86,6 @@ export default function HomeHero() {
       window.removeEventListener("resize", onScroll);
     };
   }, []);
-
-  const onMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const px = (e.clientX - rect.left) / rect.width - 0.5;
-    const py = (e.clientY - rect.top) / rect.height - 0.5;
-    targetMouse.current.x = -px * 2;
-    targetMouse.current.y = -py * 2;
-  };
-
-  const onMouseLeave = () => {
-    targetMouse.current.x = 0;
-    targetMouse.current.y = 0;
-  };
 
   const scrollToWrapTop = () => {
     const wrap = wrapRef.current;
@@ -166,21 +119,9 @@ export default function HomeHero() {
       <section
         ref={sectionRef}
         className={`home-hero section anim-${center}-active`}
-        onMouseMove={onMouseMove}
-        onMouseLeave={onMouseLeave}
       >
-        <div ref={bgRef} className="gh-layer gh-layer-bg" aria-hidden="true">
+        <div className="gh-layer gh-layer-bg" aria-hidden="true">
           <img src="/assets/lay.webp" alt="" />
-        </div>
-
-        <div ref={lay2Ref} className="gh-layer gh-layer-lay2" aria-hidden="true">
-          <img
-            src="/assets/lay2.webp"
-            alt=""
-            onError={(e) => {
-              (e.currentTarget as HTMLImageElement).style.display = "none";
-            }}
-          />
         </div>
 
         {ANIMS.map((anim) => {
