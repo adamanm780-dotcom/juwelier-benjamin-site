@@ -210,6 +210,11 @@ export default function HomeHero() {
             <span className="hauch-lead">Ein Hauch von Luxus</span>
             <span className="hauch-tail">mit Tradition</span>
           </h1>
+          <img
+            className="hauch-emblem"
+            src="/assets/jb-emblem.png"
+            alt="Juwelier Benjamin Wappen"
+          />
         </div>
 
         <div className="gh-anim-nav" aria-label="Animation wechseln">

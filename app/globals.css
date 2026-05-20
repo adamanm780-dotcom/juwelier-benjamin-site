@@ -1331,6 +1331,18 @@ i { color: var(--gold-soft); font-style: italic; font-weight: 400; }
   color: var(--gold-soft, rgba(200, 165, 110, 0.85));
   letter-spacing: 0.005em;
 }
+.home-hero .hauch-emblem {
+  display: block;
+  height: clamp(38px, 4.5vw, 64px);
+  width: auto;
+  margin: clamp(12px, 1.6vh, 22px) auto 0;
+  filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.55));
+  user-select: none;
+  -webkit-user-drag: none;
+}
+@media (max-width: 720px) {
+  .home-hero .hauch-emblem { height: clamp(32px, 8vw, 48px); }
+}
 @media (max-width: 720px) {
   .home-hero .hauch-lead { white-space: normal; font-size: clamp(48px, 14vw, 96px); }
 }
