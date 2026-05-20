@@ -14,6 +14,7 @@ const LAYER_PARALLAX = {
 };
 
 export default function HomeHero() {
+  const wrapRef = useRef<HTMLDivElement>(null);
   const sectionRef = useRef<HTMLDivElement>(null);
   const bgRef = useRef<HTMLDivElement>(null);
   const lay2Ref = useRef<HTMLDivElement>(null);
@@ -69,13 +70,14 @@ export default function HomeHero() {
 
   useEffect(() => {
     const onScroll = () => {
-      const sec = sectionRef.current;
+      const wrap = wrapRef.current;
       const img = frameImgRef.current;
-      if (!sec || !img) return;
-      const rect = sec.getBoundingClientRect();
-      const total = rect.height + window.innerHeight;
-      const traveled = window.innerHeight - rect.top;
-      const t = Math.max(0, Math.min(1, traveled / total));
+      if (!wrap || !img) return;
+      const rect = wrap.getBoundingClientRect();
+      const total = wrap.offsetHeight - window.innerHeight;
+      if (total <= 0) return;
+      const scrolled = -rect.top;
+      const t = Math.max(0, Math.min(1, scrolled / total));
       const idx = Math.min(FRAME_COUNT - 1, Math.max(0, Math.floor(t * FRAME_COUNT)));
       if (idx !== frameIdxRef.current) {
         frameIdxRef.current = idx;
@@ -105,6 +107,7 @@ export default function HomeHero() {
   };
 
   return (
+    <div ref={wrapRef} className="home-hero-scroll-wrap">
     <section
       ref={sectionRef}
       className="home-hero section"
@@ -140,5 +143,6 @@ export default function HomeHero() {
         </h1>
       </div>
     </section>
+    </div>
   );
 }
