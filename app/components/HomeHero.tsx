@@ -3,10 +3,17 @@
 import { useEffect, useRef, useState } from "react";
 
 const FRAME_COUNT = 50;
-type AnimKey = "lay3" | "ert";
+const ANIMS = ["lay3", "ert", "tzu"] as const;
+type AnimKey = (typeof ANIMS)[number];
 
 const frameSrc = (anim: AnimKey, i: number) =>
   `/assets/${anim}-frames/frame-${String(i + 1).padStart(3, "0")}.webp`;
+
+const ANIM_LABEL: Record<AnimKey, string> = {
+  lay3: "Solitär-Ring Animation",
+  ert: "Doppel-Emerald Ring Animation",
+  tzu: "Platin-Band Ring Animation"
+};
 
 const LAYER_PARALLAX = {
   bg: { x: 14, y: 8 },
@@ -15,6 +22,8 @@ const LAYER_PARALLAX = {
   frames: { x: 110, y: 48 }
 };
 
+type Order = [AnimKey, AnimKey, AnimKey];
+
 export default function HomeHero() {
   const wrapRef = useRef<HTMLDivElement>(null);
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -22,17 +31,24 @@ export default function HomeHero() {
   const lay2Ref = useRef<HTMLDivElement>(null);
   const rocksRef = useRef<HTMLDivElement>(null);
 
-  const lay3FrameImgRef = useRef<HTMLImageElement>(null);
-  const ertFrameImgRef = useRef<HTMLImageElement>(null);
-  const lay3LayerRef = useRef<HTMLDivElement>(null);
-  const ertLayerRef = useRef<HTMLDivElement>(null);
-  const frameIdxRef = useRef({ lay3: 0, ert: 0 });
+  const layerRefs: Record<AnimKey, React.RefObject<HTMLDivElement | null>> = {
+    lay3: useRef<HTMLDivElement | null>(null),
+    ert: useRef<HTMLDivElement | null>(null),
+    tzu: useRef<HTMLDivElement | null>(null)
+  };
+  const imgRefs: Record<AnimKey, React.RefObject<HTMLImageElement | null>> = {
+    lay3: useRef<HTMLImageElement | null>(null),
+    ert: useRef<HTMLImageElement | null>(null),
+    tzu: useRef<HTMLImageElement | null>(null)
+  };
+  const frameIdxRef = useRef<Record<AnimKey, number>>({ lay3: 0, ert: 0, tzu: 0 });
 
-  const [activeAnim, setActiveAnim] = useState<AnimKey>("lay3");
-  const activeAnimRef = useRef<AnimKey>("lay3");
+  const [order, setOrder] = useState<Order>(["ert", "lay3", "tzu"]);
+  const orderRef = useRef<Order>(order);
   useEffect(() => {
-    activeAnimRef.current = activeAnim;
-  }, [activeAnim]);
+    orderRef.current = order;
+  }, [order]);
+  const center = order[1];
 
   const targetMouse = useRef({ x: 0, y: 0 });
   const currentMouse = useRef({ x: 0, y: 0 });
@@ -40,7 +56,7 @@ export default function HomeHero() {
   useEffect(() => {
     const imgs: HTMLImageElement[] = [];
     const preload = () => {
-      (["lay3", "ert"] as AnimKey[]).forEach((anim) => {
+      ANIMS.forEach((anim) => {
         for (let i = 0; i < FRAME_COUNT; i++) {
           const img = new Image();
           img.src = frameSrc(anim, i);
@@ -75,8 +91,7 @@ export default function HomeHero() {
       apply(bgRef.current, LAYER_PARALLAX.bg);
       apply(lay2Ref.current, LAYER_PARALLAX.lay2);
       apply(rocksRef.current, LAYER_PARALLAX.rocks);
-      apply(lay3LayerRef.current, LAYER_PARALLAX.frames);
-      apply(ertLayerRef.current, LAYER_PARALLAX.frames);
+      ANIMS.forEach((anim) => apply(layerRefs[anim].current, LAYER_PARALLAX.frames));
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
@@ -92,8 +107,8 @@ export default function HomeHero() {
       const scrolled = -rect.top;
       const t = Math.max(0, Math.min(1, scrolled / total));
       const idx = Math.min(FRAME_COUNT - 1, Math.max(0, Math.floor(t * FRAME_COUNT)));
-      const anim = activeAnimRef.current;
-      const img = anim === "lay3" ? lay3FrameImgRef.current : ertFrameImgRef.current;
+      const anim = orderRef.current[1];
+      const img = imgRefs[anim].current;
       if (img && idx !== frameIdxRef.current[anim]) {
         frameIdxRef.current[anim] = idx;
         img.src = frameSrc(anim, idx);
@@ -121,21 +136,38 @@ export default function HomeHero() {
     targetMouse.current.y = 0;
   };
 
-  const switchTo = (anim: AnimKey) => {
-    if (anim === activeAnim) return;
-    setActiveAnim(anim);
+  const scrollToWrapTop = () => {
     const wrap = wrapRef.current;
-    if (wrap) {
-      const top = wrap.getBoundingClientRect().top + window.scrollY;
-      window.scrollTo({ top, behavior: "smooth" });
-    }
+    if (!wrap) return;
+    const top = wrap.getBoundingClientRect().top + window.scrollY;
+    window.scrollTo({ top, behavior: "smooth" });
+  };
+  const rotateNext = () => {
+    setOrder(([l, c, r]) => [c, r, l] as Order);
+    scrollToWrapTop();
+  };
+  const rotatePrev = () => {
+    setOrder(([l, c, r]) => [r, l, c] as Order);
+    scrollToWrapTop();
+  };
+  const switchTo = (anim: AnimKey) => {
+    if (anim === order[1]) return;
+    if (anim === order[2]) rotateNext();
+    else if (anim === order[0]) rotatePrev();
+  };
+
+  const positionClass = (anim: AnimKey) => {
+    const idx = order.indexOf(anim);
+    if (idx === 1) return "is-active";
+    if (idx === 0) return "is-thumb-left";
+    return "is-thumb-right";
   };
 
   return (
     <div ref={wrapRef} className="home-hero-scroll-wrap">
       <section
         ref={sectionRef}
-        className={`home-hero section anim-${activeAnim}-active`}
+        className={`home-hero section anim-${center}-active`}
         onMouseMove={onMouseMove}
         onMouseLeave={onMouseLeave}
       >
@@ -157,33 +189,27 @@ export default function HomeHero() {
           <img src="/assets/lay4.webp" alt="" />
         </div>
 
-        <div
-          ref={lay3LayerRef}
-          className={`gh-layer gh-anim ${activeAnim === "lay3" ? "is-active" : "is-thumb"}`}
-          role="button"
-          tabIndex={activeAnim === "lay3" ? -1 : 0}
-          aria-label="Solitär-Ring Animation"
-          onClick={() => switchTo("lay3")}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" || e.key === " ") switchTo("lay3");
-          }}
-        >
-          <img ref={lay3FrameImgRef} src={frameSrc("lay3", 0)} alt="" />
-        </div>
-
-        <div
-          ref={ertLayerRef}
-          className={`gh-layer gh-anim ${activeAnim === "ert" ? "is-active" : "is-thumb"}`}
-          role="button"
-          tabIndex={activeAnim === "ert" ? -1 : 0}
-          aria-label="Doppel-Emerald Ring Animation"
-          onClick={() => switchTo("ert")}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" || e.key === " ") switchTo("ert");
-          }}
-        >
-          <img ref={ertFrameImgRef} src={frameSrc("ert", 0)} alt="" />
-        </div>
+        {ANIMS.map((anim) => {
+          const cls = positionClass(anim);
+          const isCenter = cls === "is-active";
+          return (
+            <div
+              key={anim}
+              ref={layerRefs[anim]}
+              className={`gh-layer gh-anim ${cls}`}
+              role="button"
+              tabIndex={isCenter ? -1 : 0}
+              aria-label={ANIM_LABEL[anim]}
+              aria-current={isCenter ? "true" : undefined}
+              onClick={() => switchTo(anim)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") switchTo(anim);
+              }}
+            >
+              <img ref={imgRefs[anim]} src={frameSrc(anim, 0)} alt="" />
+            </div>
+          );
+        })}
 
         <div className="gh-copy gh-copy-hauch" data-reveal>
           <h1>
@@ -197,19 +223,20 @@ export default function HomeHero() {
             type="button"
             className="gh-anim-arrow"
             aria-label="Vorheriger Ring"
-            onClick={() => switchTo(activeAnim === "lay3" ? "ert" : "lay3")}
+            onClick={rotatePrev}
           >
             <span aria-hidden="true">‹</span>
           </button>
           <div className="gh-anim-dots" aria-hidden="true">
-            <span className={activeAnim === "lay3" ? "is-on" : ""} />
-            <span className={activeAnim === "ert" ? "is-on" : ""} />
+            {ANIMS.map((anim) => (
+              <span key={anim} className={anim === center ? "is-on" : ""} />
+            ))}
           </div>
           <button
             type="button"
             className="gh-anim-arrow"
             aria-label="Nächster Ring"
-            onClick={() => switchTo(activeAnim === "lay3" ? "ert" : "lay3")}
+            onClick={rotateNext}
           >
             <span aria-hidden="true">›</span>
           </button>

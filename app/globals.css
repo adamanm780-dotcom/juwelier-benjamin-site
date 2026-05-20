@@ -1164,9 +1164,9 @@ i { color: var(--gold-soft); font-style: italic; font-weight: 400; }
   transform: translate3d(calc(-50% + var(--tx)), var(--ty), 0);
   cursor: default;
 }
-.home-hero .gh-anim.is-thumb {
+.home-hero .gh-anim.is-thumb-left,
+.home-hero .gh-anim.is-thumb-right {
   top: 46vh;
-  left: 74%;
   width: min(34vh, 28vw, 360px);
   z-index: 3;
   opacity: 0.68;
@@ -1174,14 +1174,20 @@ i { color: var(--gold-soft); font-style: italic; font-weight: 400; }
   cursor: pointer;
   filter: brightness(0.78) saturate(0.88);
 }
-.home-hero .gh-anim.is-thumb:hover,
-.home-hero .gh-anim.is-thumb:focus-visible {
+.home-hero .gh-anim.is-thumb-left { left: 26%; }
+.home-hero .gh-anim.is-thumb-right { left: 74%; }
+
+.home-hero .gh-anim.is-thumb-left:hover,
+.home-hero .gh-anim.is-thumb-left:focus-visible,
+.home-hero .gh-anim.is-thumb-right:hover,
+.home-hero .gh-anim.is-thumb-right:focus-visible {
   opacity: 0.92;
   filter: brightness(0.95) saturate(1);
   outline: 1px solid var(--gold-soft, rgba(200, 165, 110, 0.6));
   outline-offset: 8px;
 }
-.home-hero .gh-anim.is-thumb::after {
+.home-hero .gh-anim.is-thumb-left::after,
+.home-hero .gh-anim.is-thumb-right::after {
   content: "ZUM WECHSELN KLICKEN";
   position: absolute;
   left: 50%;
@@ -1194,8 +1200,10 @@ i { color: var(--gold-soft); font-style: italic; font-weight: 400; }
   opacity: 0;
   transition: opacity 0.3s ease;
 }
-.home-hero .gh-anim.is-thumb:hover::after,
-.home-hero .gh-anim.is-thumb:focus-visible::after {
+.home-hero .gh-anim.is-thumb-left:hover::after,
+.home-hero .gh-anim.is-thumb-left:focus-visible::after,
+.home-hero .gh-anim.is-thumb-right:hover::after,
+.home-hero .gh-anim.is-thumb-right:focus-visible::after {
   opacity: 1;
 }
 
@@ -1328,7 +1336,10 @@ i { color: var(--gold-soft); font-style: italic; font-weight: 400; }
 }
 @media (max-width: 720px) {
   .home-hero .gh-anim.is-active { width: min(56vh, 88vw); top: 36vh; }
-  .home-hero .gh-anim.is-thumb { width: min(30vh, 36vw, 220px); top: 56vh; left: 72%; }
+  .home-hero .gh-anim.is-thumb-left,
+  .home-hero .gh-anim.is-thumb-right { width: min(28vh, 32vw, 200px); top: 58vh; }
+  .home-hero .gh-anim.is-thumb-left { left: 22%; }
+  .home-hero .gh-anim.is-thumb-right { left: 78%; }
   .home-hero .gh-layer-lay2 { width: clamp(280px, 70vw, 480px); }
 }
 
