@@ -1,10 +1,12 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const FRAME_COUNT = 50;
-const frameSrc = (i: number) =>
-  `/assets/lay3-frames/frame-${String(i + 1).padStart(3, "0")}.webp`;
+type AnimKey = "lay3" | "ert";
+
+const frameSrc = (anim: AnimKey, i: number) =>
+  `/assets/${anim}-frames/frame-${String(i + 1).padStart(3, "0")}.webp`;
 
 const LAYER_PARALLAX = {
   bg: { x: 14, y: 8 },
@@ -19,9 +21,18 @@ export default function HomeHero() {
   const bgRef = useRef<HTMLDivElement>(null);
   const lay2Ref = useRef<HTMLDivElement>(null);
   const rocksRef = useRef<HTMLDivElement>(null);
-  const framesRef = useRef<HTMLDivElement>(null);
-  const frameImgRef = useRef<HTMLImageElement>(null);
-  const frameIdxRef = useRef(0);
+
+  const lay3FrameImgRef = useRef<HTMLImageElement>(null);
+  const ertFrameImgRef = useRef<HTMLImageElement>(null);
+  const lay3LayerRef = useRef<HTMLDivElement>(null);
+  const ertLayerRef = useRef<HTMLDivElement>(null);
+  const frameIdxRef = useRef({ lay3: 0, ert: 0 });
+
+  const [activeAnim, setActiveAnim] = useState<AnimKey>("lay3");
+  const activeAnimRef = useRef<AnimKey>("lay3");
+  useEffect(() => {
+    activeAnimRef.current = activeAnim;
+  }, [activeAnim]);
 
   const targetMouse = useRef({ x: 0, y: 0 });
   const currentMouse = useRef({ x: 0, y: 0 });
@@ -29,11 +40,13 @@ export default function HomeHero() {
   useEffect(() => {
     const imgs: HTMLImageElement[] = [];
     const preload = () => {
-      for (let i = 0; i < FRAME_COUNT; i++) {
-        const img = new Image();
-        img.src = frameSrc(i);
-        imgs.push(img);
-      }
+      (["lay3", "ert"] as AnimKey[]).forEach((anim) => {
+        for (let i = 0; i < FRAME_COUNT; i++) {
+          const img = new Image();
+          img.src = frameSrc(anim, i);
+          imgs.push(img);
+        }
+      });
     };
     if ("requestIdleCallback" in window) {
       (window as Window & typeof globalThis).requestIdleCallback(preload, { timeout: 1500 });
@@ -62,7 +75,8 @@ export default function HomeHero() {
       apply(bgRef.current, LAYER_PARALLAX.bg);
       apply(lay2Ref.current, LAYER_PARALLAX.lay2);
       apply(rocksRef.current, LAYER_PARALLAX.rocks);
-      apply(framesRef.current, LAYER_PARALLAX.frames);
+      apply(lay3LayerRef.current, LAYER_PARALLAX.frames);
+      apply(ertLayerRef.current, LAYER_PARALLAX.frames);
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
@@ -71,17 +85,18 @@ export default function HomeHero() {
   useEffect(() => {
     const onScroll = () => {
       const wrap = wrapRef.current;
-      const img = frameImgRef.current;
-      if (!wrap || !img) return;
+      if (!wrap) return;
       const rect = wrap.getBoundingClientRect();
       const total = wrap.offsetHeight - window.innerHeight;
       if (total <= 0) return;
       const scrolled = -rect.top;
       const t = Math.max(0, Math.min(1, scrolled / total));
       const idx = Math.min(FRAME_COUNT - 1, Math.max(0, Math.floor(t * FRAME_COUNT)));
-      if (idx !== frameIdxRef.current) {
-        frameIdxRef.current = idx;
-        img.src = frameSrc(idx);
+      const anim = activeAnimRef.current;
+      const img = anim === "lay3" ? lay3FrameImgRef.current : ertFrameImgRef.current;
+      if (img && idx !== frameIdxRef.current[anim]) {
+        frameIdxRef.current[anim] = idx;
+        img.src = frameSrc(anim, idx);
       }
     };
     onScroll();
@@ -106,43 +121,77 @@ export default function HomeHero() {
     targetMouse.current.y = 0;
   };
 
+  const switchTo = (anim: AnimKey) => {
+    if (anim === activeAnim) return;
+    setActiveAnim(anim);
+    const wrap = wrapRef.current;
+    if (wrap) {
+      const top = wrap.getBoundingClientRect().top + window.scrollY;
+      window.scrollTo({ top, behavior: "smooth" });
+    }
+  };
+
   return (
     <div ref={wrapRef} className="home-hero-scroll-wrap">
-    <section
-      ref={sectionRef}
-      className="home-hero section"
-      onMouseMove={onMouseMove}
-      onMouseLeave={onMouseLeave}
-    >
-      <div ref={bgRef} className="gh-layer gh-layer-bg" aria-hidden="true">
-        <img src="/assets/lay.webp" alt="" />
-      </div>
+      <section
+        ref={sectionRef}
+        className={`home-hero section anim-${activeAnim}-active`}
+        onMouseMove={onMouseMove}
+        onMouseLeave={onMouseLeave}
+      >
+        <div ref={bgRef} className="gh-layer gh-layer-bg" aria-hidden="true">
+          <img src="/assets/lay.webp" alt="" />
+        </div>
 
-      <div ref={lay2Ref} className="gh-layer gh-layer-lay2" aria-hidden="true">
-        <img
-          src="/assets/lay2.webp"
-          alt=""
-          onError={(e) => {
-            (e.currentTarget as HTMLImageElement).style.display = "none";
+        <div ref={lay2Ref} className="gh-layer gh-layer-lay2" aria-hidden="true">
+          <img
+            src="/assets/lay2.webp"
+            alt=""
+            onError={(e) => {
+              (e.currentTarget as HTMLImageElement).style.display = "none";
+            }}
+          />
+        </div>
+
+        <div ref={rocksRef} className="gh-layer gh-layer-rocks" aria-hidden="true">
+          <img src="/assets/lay4.webp" alt="" />
+        </div>
+
+        <div
+          ref={lay3LayerRef}
+          className={`gh-layer gh-anim ${activeAnim === "lay3" ? "is-active" : "is-thumb"}`}
+          role="button"
+          tabIndex={activeAnim === "lay3" ? -1 : 0}
+          aria-label="Solitär-Ring Animation"
+          onClick={() => switchTo("lay3")}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") switchTo("lay3");
           }}
-        />
-      </div>
+        >
+          <img ref={lay3FrameImgRef} src={frameSrc("lay3", 0)} alt="" />
+        </div>
 
-      <div ref={rocksRef} className="gh-layer gh-layer-rocks" aria-hidden="true">
-        <img src="/assets/lay4.webp" alt="" />
-      </div>
+        <div
+          ref={ertLayerRef}
+          className={`gh-layer gh-anim ${activeAnim === "ert" ? "is-active" : "is-thumb"}`}
+          role="button"
+          tabIndex={activeAnim === "ert" ? -1 : 0}
+          aria-label="Doppel-Emerald Ring Animation"
+          onClick={() => switchTo("ert")}
+          onKeyDown={(e) => {
+            if (e.key === "Enter" || e.key === " ") switchTo("ert");
+          }}
+        >
+          <img ref={ertFrameImgRef} src={frameSrc("ert", 0)} alt="" />
+        </div>
 
-      <div ref={framesRef} className="gh-layer gh-layer-frames" aria-hidden="true">
-        <img ref={frameImgRef} src={frameSrc(0)} alt="" />
-      </div>
-
-      <div className="gh-copy gh-copy-hauch" data-reveal>
-        <h1>
-          <span className="hauch-lead">Ein Hauch von Luxus</span>
-          <span className="hauch-tail">mit Tradition</span>
-        </h1>
-      </div>
-    </section>
+        <div className="gh-copy gh-copy-hauch" data-reveal>
+          <h1>
+            <span className="hauch-lead">Ein Hauch von Luxus</span>
+            <span className="hauch-tail">mit Tradition</span>
+          </h1>
+        </div>
+      </section>
     </div>
   );
 }

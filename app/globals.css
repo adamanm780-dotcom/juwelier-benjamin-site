@@ -1139,17 +1139,64 @@ i { color: var(--gold-soft); font-style: italic; font-weight: 400; }
   width: 100%;
   height: auto;
 }
-.home-hero .gh-layer-frames {
-  top: 32vh;
+.home-hero .gh-anim {
   left: 50%;
-  width: min(64vh, 78vw, 760px);
-  transform: translate3d(calc(-50% + var(--tx)), var(--ty), 0);
   z-index: 4;
+  transition: top 0.55s cubic-bezier(0.22, 0.61, 0.36, 1),
+              left 0.55s cubic-bezier(0.22, 0.61, 0.36, 1),
+              width 0.55s cubic-bezier(0.22, 0.61, 0.36, 1),
+              opacity 0.4s ease,
+              filter 0.4s ease;
 }
-.home-hero .gh-layer-frames img {
+.home-hero .gh-anim img {
   width: 100%;
   height: auto;
+  display: block;
   filter: drop-shadow(0 30px 60px rgba(0, 0, 0, 0.55));
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.home-hero .gh-anim.is-active {
+  top: 32vh;
+  width: min(64vh, 78vw, 760px);
+  z-index: 5;
+  opacity: 1;
+  transform: translate3d(calc(-50% + var(--tx)), var(--ty), 0);
+  cursor: default;
+}
+.home-hero .gh-anim.is-thumb {
+  top: 62vh;
+  left: 84%;
+  width: min(26vh, 22vw, 280px);
+  z-index: 3;
+  opacity: 0.5;
+  transform: translate3d(calc(-50% + var(--tx)), var(--ty), 0);
+  cursor: pointer;
+  filter: brightness(0.6) saturate(0.8);
+}
+.home-hero .gh-anim.is-thumb:hover,
+.home-hero .gh-anim.is-thumb:focus-visible {
+  opacity: 0.92;
+  filter: brightness(0.95) saturate(1);
+  outline: 1px solid var(--gold-soft, rgba(200, 165, 110, 0.6));
+  outline-offset: 8px;
+}
+.home-hero .gh-anim.is-thumb::after {
+  content: "ZUM WECHSELN KLICKEN";
+  position: absolute;
+  left: 50%;
+  bottom: -22px;
+  transform: translateX(-50%);
+  color: var(--gold-soft, rgba(200, 165, 110, 0.7));
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.home-hero .gh-anim.is-thumb:hover::after,
+.home-hero .gh-anim.is-thumb:focus-visible::after {
+  opacity: 1;
 }
 .home-hero::after {
   content: "";
@@ -1220,7 +1267,8 @@ i { color: var(--gold-soft); font-style: italic; font-weight: 400; }
   .home-hero .hauch-lead { white-space: normal; font-size: clamp(48px, 14vw, 96px); }
 }
 @media (max-width: 720px) {
-  .home-hero .gh-layer-frames { width: min(56vh, 88vw); top: 36vh; }
+  .home-hero .gh-anim.is-active { width: min(56vh, 88vw); top: 36vh; }
+  .home-hero .gh-anim.is-thumb { width: min(24vh, 28vw, 180px); top: 76vh; left: 78%; }
   .home-hero .gh-layer-lay2 { width: clamp(280px, 70vw, 480px); }
 }
 
