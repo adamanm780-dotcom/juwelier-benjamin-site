@@ -87,6 +87,7 @@ export default function HomeHero() {
     };
   }, []);
 
+  const lastManualRef = useRef<number>(0);
   const scrollToWrapTop = () => {
     const wrap = wrapRef.current;
     if (!wrap) return;
@@ -94,10 +95,12 @@ export default function HomeHero() {
     window.scrollTo({ top, behavior: "smooth" });
   };
   const rotateNext = () => {
+    lastManualRef.current = performance.now();
     setOrder(([l, c, r]) => [c, r, l] as Order);
     scrollToWrapTop();
   };
   const rotatePrev = () => {
+    lastManualRef.current = performance.now();
     setOrder(([l, c, r]) => [r, l, c] as Order);
     scrollToWrapTop();
   };
@@ -106,6 +109,20 @@ export default function HomeHero() {
     if (anim === order[2]) rotateNext();
     else if (anim === order[0]) rotatePrev();
   };
+
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      if (performance.now() - lastManualRef.current < 6000) return;
+      const wrap = wrapRef.current;
+      if (wrap) {
+        const rect = wrap.getBoundingClientRect();
+        if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+      }
+      if (document.hidden) return;
+      setOrder(([l, c, r]) => [c, r, l] as Order);
+    }, 3000);
+    return () => window.clearInterval(id);
+  }, []);
 
   const positionClass = (anim: AnimKey) => {
     const idx = order.indexOf(anim);

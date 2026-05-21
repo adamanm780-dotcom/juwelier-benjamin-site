@@ -1083,9 +1083,11 @@ i { color: var(--gold-soft); font-style: italic; font-weight: 400; }
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  min-height: clamp(760px, 104vh, 1180px);
-  padding-top: clamp(120px, 14vh, 200px);
+  min-height: clamp(720px, 100vh, 1100px);
+  padding-top: clamp(96px, 11vh, 150px);
   padding-bottom: clamp(80px, 10vh, 160px);
+  padding-left: clamp(24px, 4vw, 72px);
+  padding-right: clamp(24px, 4vw, 72px);
   display: grid;
   align-items: start;
   background: #000;
@@ -1318,7 +1320,7 @@ i { color: var(--gold-soft); font-style: italic; font-weight: 400; }
 .home-hero .hauch-lead {
   font-family: var(--font-serif), Georgia, serif;
   font-weight: 300;
-  font-size: clamp(64px, 10vw, 184px);
+  font-size: clamp(56px, 8.4vw, 144px);
   letter-spacing: -0.012em;
   color: #f5ecd9;
   white-space: nowrap;
@@ -1333,9 +1335,9 @@ i { color: var(--gold-soft); font-style: italic; font-weight: 400; }
 }
 .home-hero .hauch-emblem {
   display: block;
-  height: clamp(46px, 5.4vw, 78px);
+  height: clamp(40px, 4.4vw, 64px);
   width: auto;
-  margin: clamp(12px, 1.6vh, 22px) auto 0;
+  margin: clamp(6px, 0.8vh, 14px) auto 0;
   transform: translateX(-0.5vw);
   filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.55));
   user-select: none;
