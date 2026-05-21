@@ -76,7 +76,7 @@ export default function ShopPage() {
           <h2>Nicht das Richtige gefunden?<br /><i>Wir fertigen es für Sie.</i></h2>
           <p className="body-text">
             Sonderanfertigungen nach Ihren Wünschen — in Gold oder Silber.
-            Wiesbadener Altstadt, Langgasse 26.
+            Im Herzen von Wiesbaden, Langgasse 26.
           </p>
           <div className="cta-row">
             <a href="/kontakt"><button>TERMIN VEREINBAREN</button></a>

@@ -70,7 +70,7 @@ export default function ReparaturenPage() {
         <div className="content-block consultation" data-reveal>
           <h2>Reparatur <i>anfragen.</i></h2>
           <p className="body-text">
-            Wiesbadener Altstadt, Langgasse 26 — wir freuen uns auf Sie.
+            Im Herzen von Wiesbaden, Langgasse 26 — wir freuen uns auf Sie.
           </p>
           <div className="cta-row">
             <a href="/kontakt"><button>REPARATUR ANFRAGEN</button></a>

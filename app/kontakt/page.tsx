@@ -77,7 +77,7 @@ export default function KontaktPage() {
           <h2>Wiesbaden — <i>Langgasse 26.</i></h2>
           <p className="body-text">
             Trauringe · Sonderanfertigungen · Goldankauf<br />
-            65183 Wiesbaden, Altstadt
+            Im Herzen von Wiesbaden
           </p>
           <a className="link-line" href="/standorte">STANDORT ANSEHEN</a>
         </div>

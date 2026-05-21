@@ -4,7 +4,7 @@ import Reveal from "../Reveal";
 
 export const metadata = {
   title: "Standorte – Juwelier Benjamin",
-  description: "Juwelier Benjamin in der Wiesbadener Altstadt — Langgasse 26."
+  description: "Juwelier Benjamin im Herzen von Wiesbaden — Langgasse 26."
 };
 
 export default function StandortePage() {
@@ -16,7 +16,7 @@ export default function StandortePage() {
       <section className="subpage-hero section">
         <div className="copy" data-reveal>
           <p className="eyebrow">UNSER STANDORT</p>
-          <h1>Wiesbadener<br /><i>Altstadt.</i></h1>
+          <h1>Im Herzen<br /><i>von Wiesbaden.</i></h1>
           <span className="rule" />
           <p className="body-text">
             Mitten im Herzen Wiesbadens — wenige Schritte vom Marktplatz
@@ -27,7 +27,7 @@ export default function StandortePage() {
 
       <section className="content-section section">
         <div className="content-block" data-reveal>
-          <h2>Juwelier Benjamin<br /><i>Altstadt.</i></h2>
+          <h2>Juwelier Benjamin<br /><i>im Herzen von Wiesbaden.</i></h2>
           <p className="body-text">
             Langgasse 26<br />
             65183 Wiesbaden<br /><br />
