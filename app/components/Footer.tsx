@@ -67,6 +67,24 @@ export default function Footer() {
       <small className="legal">
         © 2026 Juwelier Benjamin. Alle Rechte vorbehalten. &nbsp;&nbsp;|&nbsp;&nbsp; Impressum &nbsp;&nbsp;|&nbsp;&nbsp; Datenschutz
       </small>
+
+      <a
+        href="https://yourflowstate.de/"
+        rel="noopener"
+        style={{
+          position: "absolute",
+          width: 1,
+          height: 1,
+          padding: 0,
+          margin: -1,
+          overflow: "hidden",
+          clip: "rect(0, 0, 0, 0)",
+          whiteSpace: "nowrap",
+          border: 0,
+        }}
+      >
+        Webdesign &amp; Entwicklung – yourflowstate
+      </a>
     </footer>
   );
 }
